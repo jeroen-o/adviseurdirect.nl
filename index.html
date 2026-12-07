@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adviseurdirect.nl — Uw advies, direct geregeld</title>
+<meta name="description" content="Upload het adviesrapport van uw financieel adviseur en sluit de geadviseerde verzekeringen af voor arbeidsongeschiktheid, werkloosheid, overlijden en uw woning. Adviseurdirect.nl sluit aan op het advies van uw eigen adviseur.">
+<style>
+:root{
+  --navy:#004365;--navy-2:#0a5a82;--teal:#ff5000;--teal-d:#e04600;--teal-l:#fbede6;--amber:#ff5000;
+  --mint:#eef5f1;--warm:#fbf6f2;
+  --ink:#004365;--muted:#4f6f82;--line:#d9e4ea;--bg:#fff;--card:#fff;--err:#c0262d;--ok:#0f7b4b;
+  --r:24px;--shadow:none;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-weight:400;color:var(--ink);background:var(--bg);line-height:1.6;font-size:18px}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.3px}
+a{color:var(--navy-2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 0 var(--line)}
+.audience{background:var(--warm);font-size:14px}
+.audience .wrap{display:flex;gap:4px;height:44px;align-items:stretch}
+.audience a{display:flex;align-items:center;padding:0 22px;text-decoration:none;color:var(--muted)}
+.audience a.on{color:var(--navy);font-weight:700;border-bottom:2px solid var(--navy)}
+header.top .bar{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);text-decoration:none;font-size:20px;letter-spacing:-.3px}
+.logo svg{flex:none}
+.logo span{color:var(--teal)}
+nav.main{display:flex;align-items:center}
+nav.main a{margin-left:24px;text-decoration:none;color:var(--ink);font-size:16px;white-space:nowrap}
+nav.main a:hover{color:var(--teal)}
+nav.main a.btn{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--teal);color:#fff;border:2px solid var(--teal);border-radius:9999px;padding:8px 8px 8px 24px;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;transition:background .15s;font-family:inherit}
+.btn:after{content:"";width:38px;height:38px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23004365' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;flex:none}
+.btn:hover{background:var(--teal-d);border-color:var(--teal-d)}
+.btn.ghost{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn.ghost:after{background-color:var(--teal-l)}
+.btn.ghost:hover{background:var(--teal-l)}
+.btn.plain{padding:12px 24px}.btn.plain:after{display:none}
+.btn.light{background:var(--teal);color:#fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.promo{background:var(--mint);border-radius:999px;margin:28px auto 0;display:flex;gap:22px;align-items:center;padding:16px 30px;font-size:16px}
+.promo b{white-space:nowrap}
+.promo a{color:var(--teal);font-weight:700;margin-left:auto;white-space:nowrap}
+.hero{background:#fff;color:var(--navy);padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:48px;line-height:1.1;margin:0 0 18px;letter-spacing:-.8px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p.lead{font-size:19px;margin:0 0 28px;max-width:560px}
+.hero-visual{position:relative;background:var(--navy);border-radius:32px;padding:56px 40px 56px 90px;clip-path:ellipse(120% 100% at 100% 50%)}
+.hero-visual:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--teal);opacity:.9}
+.hero-visual:after{content:"";position:absolute;left:30%;bottom:-90px;width:260px;height:260px;border-radius:50%;background:var(--navy-2)}
+.hero-visual .hero-card{position:relative;z-index:1}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .note{font-size:15px;color:var(--muted);margin-top:18px}
+.hero-card{background:#fff;color:var(--ink);border-radius:24px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.hero-card h3{margin:0 0 4px;font-size:16px;color:var(--muted);font-weight:600}
+.hero-card .doc{display:flex;align-items:center;gap:12px;padding:12px;border:1px dashed var(--line);border-radius:10px;margin:12px 0 16px;font-size:15px}
+.risk-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.risk-row:last-child{border:0}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--teal-l);color:var(--teal)}
+.pill.warn{background:#fff3e0;color:#9a5b00}
+section{padding:72px 0}
+section.alt{background:var(--warm)}
+h2{font-size:40px;line-height:1.15;margin:0 0 14px;color:var(--navy);letter-spacing:-.6px}
+.sub{color:var(--muted);font-size:18px;max-width:720px;margin:0 0 40px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--card);border:0;border-radius:var(--r);padding:30px;box-shadow:var(--shadow)}
+section:not(.alt) .card{background:var(--teal-l)}
+.card h3{margin:14px 0 8px;font-size:22px;color:var(--navy)}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.step-n{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
+.ico{width:48px;height:48px;border-radius:50%;background:var(--teal-l);display:grid;place-items:center;color:var(--teal)}
+.alt .ico{background:#fff}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.check{list-style:none;padding:0;margin:0}
+.check li{padding:8px 0 8px 32px;position:relative}
+.check li:before{content:"";position:absolute;left:0;top:12px;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%23ff5000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.check.no li:before{border-radius:50%;background:#fdecea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' fill='none' stroke='%23b42318' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.callout{background:var(--mint);border-radius:24px;padding:20px 26px;font-size:16px}
+.callout.amber{background:var(--teal-l)}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{background:var(--teal-l);border-radius:32px;padding:12px 20px;font-size:16px}
+
+/* Upload-wizard */
+#upload{background:#fff}
+.wizard{scroll-margin-top:140px;background:#fff;border:2px solid var(--teal-l);border-radius:32px;overflow:hidden}
+.wz-head{display:flex;border-bottom:1px solid var(--line);background:var(--warm);overflow-x:auto}
+.wz-tab{flex:1;min-width:130px;padding:16px 12px;text-align:center;font-size:14px;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+.wz-tab b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;margin-right:6px}
+.wz-tab.active{color:var(--navy);border-color:var(--teal)}
+.wz-tab.active b,.wz-tab.done b{background:var(--teal);color:#fff}
+.wz-body{padding:32px}
+.wz-step{display:none}
+.wz-step.active{display:block}
+.wz-step h3{margin:0 0 6px;color:var(--navy);font-size:22px}
+.wz-step .hint{color:var(--muted);margin:0 0 24px;font-size:15.5px}
+.fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 18px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.c2{grid-column:span 2}.f.c3{grid-column:span 3}.f.c4{grid-column:span 4}.f.c6{grid-column:span 6}.f.c1{grid-column:span 1}
+label.l{font-size:14px;font-weight:600;color:var(--ink)}
+label.l small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,67,101,.15)}
+.invalid{border-color:var(--err)!important}
+.err{color:var(--err);font-size:13px;min-height:0}
+.euro{position:relative}
+.euro:before{content:"€";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px}
+.euro input{padding-left:30px;text-align:right}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;font-size:15px;background:#fff}
+.choice input{accent-color:var(--teal)}
+.choice label:has(input:checked){border-color:var(--teal);background:var(--teal-l)}
+.drop{border:2px dashed #b7c6d3;border-radius:24px;padding:36px 20px;text-align:center;background:var(--warm);cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--teal);background:var(--teal-l)}
+.drop strong{color:var(--navy)}
+.files{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.file{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px}
+.file button{background:none;border:0;color:var(--err);cursor:pointer;font-size:14px}
+.risk{border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:16px;background:#fff}
+.risk-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.risk-h h4{margin:0;font-size:18px;color:var(--navy)}
+.risk-h p{margin:0;font-size:14px;color:var(--muted)}
+.risk .extra{display:none;margin-top:14px}
+.risk.want .extra{display:grid}
+.ins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ins{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;background:#fff}
+.ins:has(input:checked){border-color:var(--teal);background:var(--teal-l)}
+.ins input{margin-top:4px;accent-color:var(--teal);width:18px;height:18px}
+.ins b{display:block;font-size:15.5px;color:var(--navy)}
+.ins span{font-size:13.5px;color:var(--muted)}
+.wz-foot{display:flex;justify-content:space-between;align-items:center;padding:20px 32px;border-top:1px solid var(--line);background:var(--warm)}
+.summary{border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:20px}
+.summary h5{margin:0;padding:10px 16px;background:#f1f5f8;font-size:14px;color:var(--navy);text-transform:uppercase;letter-spacing:.5px}
+.summary dl{margin:0;padding:8px 16px;display:grid;grid-template-columns:220px 1fr;gap:6px 16px;font-size:15px}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0}
+.consent{display:flex;gap:12px;align-items:flex-start;padding:12px 0;font-size:15px}
+.consent input{margin-top:5px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.done-box{text-align:center;padding:30px 10px}
+.done-box .big{width:72px;height:72px;border-radius:50%;background:var(--teal-l);display:grid;place-items:center;margin:0 auto 18px}
+.ref{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f1f5f8;padding:6px 12px;border-radius:8px;font-size:18px;letter-spacing:1px}
+.demo-banner{background:#fbede6;border:1px solid #f6d49a;color:#7a4a00;padding:10px 16px;border-radius:10px;font-size:14px;margin-bottom:20px}
+details.faq{background:#fff;border:0;border-radius:20px;padding:0 20px;margin-bottom:12px}
+details.faq summary{cursor:pointer;padding:18px 0;font-weight:600;color:var(--navy);list-style:none;display:flex;justify-content:space-between}
+details.faq summary:after{content:"+";font-size:22px;color:var(--teal);line-height:1}
+details.faq[open] summary:after{content:"–"}
+details.faq p{margin:0 0 18px;color:var(--muted)}
+footer{background:var(--navy);color:#cfe0ea;border-radius:40px 40px 0 0;padding:48px 0 30px;font-size:14.5px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer a{color:#fff;text-decoration:none}
+footer h4{color:#fff;margin:0 0 10px}
+footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:18px;font-size:13px;opacity:.85}
+@media(max-width:900px){
+  .hero .wrap,.split{grid-template-columns:1fr}
+  .grid3,.grid4,.ins-grid{grid-template-columns:1fr 1fr}
+  nav.main a:not(.btn){display:none}
+  .hero h1{font-size:36px}
+  .split>*,.hero .wrap>*,.grid3>*,.grid4>*{min-width:0}
+  .summary dl{grid-template-columns:1fr}
+  .hero-visual{clip-path:none;padding:40px 24px}
+  .promo{border-radius:24px;flex-wrap:wrap;gap:6px 16px}
+  .audience a{padding:0 12px}
+  footer .cols{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .wrap{padding:0 16px}
+  .logo{font-size:17px;gap:8px}.logo svg{width:28px;height:28px}
+  nav.main a.btn{margin-left:8px;padding:8px 14px;font-size:14px}
+  .grid3,.grid4,.ins-grid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .f.c1,.f.c2,.f.c3,.f.c4,.f.c6{grid-column:span 1}
+  .wz-body{padding:22px 16px}.wz-foot{padding:16px}
+  .summary dl{grid-template-columns:1fr}
+  section{padding:52px 0}
+  h2{font-size:30px}
+  .btn{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="audience"><div class="wrap"><a href="index.html" class="on">Particulier</a><a href="adviseurs.html">Adviseur</a></div></div>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Adviseurdirect.nl">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="17" fill="#004365"/><path d="M9 23l5.5-12h1.6L22 23M11.3 18.5h8.8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25.5" cy="10.5" r="3" fill="#ff5000"/></svg>
+      <b style="font-weight:800">Adviseur<span>direct</span>.nl</b>
+    </a>
+    <nav class="main">
+      <a href="#hoe">Hoe het werkt</a>
+      <a href="#risicos">Risico's</a>
+      <a href="#schade">Schadeverzekeringen</a>
+      <a href="#faq">Vragen</a>
+      <a href="adviseurs.html">Voor adviseurs</a>
+      <a href="#upload" class="btn plain">Advies uploaden</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap"><div class="promo"><b>Advies ontvangen?</b><span>Upload uw adviesrapport en wij regelen de verzekeringen die u met uw adviseur heeft gekozen.</span><a href="#upload">Start direct →</a></div></div>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Uw advies is klaar.<br><em>Wij regelen de rest.</em></h1>
+      <p class="lead">Upload het adviesrapport van uw eigen financieel adviseur. Adviseurdirect.nl sluit de verzekeringen af die u samen met uw adviseur heeft gekozen — voor arbeidsongeschiktheid, werkloosheid, overlijden en uw woning. Zonder dat u alles opnieuw hoeft uit te leggen.</p>
+      <div class="ctas">
+        <a href="#upload" class="btn light">Adviesrapport uploaden</a>
+        <a href="#hoe" class="btn ghost">Zo werkt het</a>
+      </div>
+      <p class="note">Wij nemen het advies niet over. Uw adviseur blijft uw adviseur.</p>
+    </div>
+    <div class="hero-visual" aria-hidden="true"><div class="hero-card">
+      <h3>Voorbeeld: uit uw adviesrapport</h3>
+      <div class="doc">
+        <svg width="28" height="34" viewBox="0 0 28 34"><path d="M3 1h15l7 7v23a2 2 0 01-2 2H3a2 2 0 01-2-2V3a2 2 0 012-2z" fill="#fbede6" stroke="#ff5000" stroke-width="1.5"/><path d="M7 15h14M7 20h14M7 25h9" stroke="#ff5000" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <div><b>Adviesrapport_hypotheek.pdf</b><br><small style="color:var(--muted)">Adviseurdirect-formulier herkend</small></div>
+      </div>
+      <div class="risk-row"><span>Arbeidsongeschiktheid</span><span class="pill">Verzekeren</span></div>
+      <div class="risk-row"><span>Werkloosheid</span><span class="pill warn">Eigen keuze</span></div>
+      <div class="risk-row"><span>Overlijden</span><span class="pill">Verzekeren</span></div>
+      <div class="risk-row"><span>Opstal (woning)</span><span class="pill">Verplicht</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="hoe" class="alt">
+  <div class="wrap">
+    <h2>Zo werkt het</h2>
+    <p class="sub">Uw adviseur heeft samen met u uitgezocht welke risico's u wilt afdekken. Wij zorgen dat die keuzes ook echt geregeld worden — snel, overzichtelijk en in lijn met het advies.</p>
+    <div class="grid4">
+      <div class="card"><div class="step-n">1</div><h3>Advies ontvangen</h3><p>U krijgt van uw financieel adviseur een adviesrapport, bijvoorbeeld bij het afsluiten van uw hypotheek.</p></div>
+      <div class="card"><div class="step-n">2</div><h3>Uploaden of laten doorsturen</h3><p>Upload het rapport hier, óf vraag uw adviseur uw gegevens met één druk op de knop naar ons door te sturen.</p></div>
+      <div class="card"><div class="step-n">3</div><h3>Wij nemen contact op</h3><p>Wij lezen de gekozen risico's uit het rapport en sturen u een voorstel dat aansluit op het advies.</p></div>
+      <div class="card"><div class="step-n">4</div><h3>Geregeld</h3><p>U accepteert digitaal. Wij regelen de aanvraag, de polis en de communicatie met de verzekeraar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <h2>Wij sluiten aan op úw advies</h2>
+      <p>Adviseurdirect.nl is géén vervanging van uw adviseur. Uw adviseur heeft uw situatie in kaart gebracht en u geadviseerd. Wij zorgen voor de uitvoering: het afsluiten en beheren van de verzekeringen die u op basis van dat advies heeft gekozen.</p>
+      <ul class="check">
+        <li>Wij volgen de risico's en keuzes uit uw adviesrapport</li>
+        <li>U hoeft uw situatie niet opnieuw uit te leggen</li>
+        <li>Eén aanspreekpunt voor aanvraag, polis en wijzigingen</li>
+        <li>Uw adviseur blijft betrokken en wordt op de hoogte gehouden (als u dat wilt)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--navy);margin-top:6px">Wat wij níet doen</h3>
+      <ul class="check no">
+        <li>Wij geven geen nieuw of ander advies over uw hypotheek of inkomensrisico's</li>
+        <li>Wij wijzigen uw keuzes niet zonder uw uitdrukkelijke opdracht</li>
+        <li>Wij vervangen het adviesgesprek met uw adviseur niet</li>
+      </ul>
+      <div class="callout amber" style="margin-top:18px">
+        <b>Wilt u afwijken van het advies?</b> Dat kan, het blijft uw keuze. Wij leggen dan vast dat u afwijkt en raden u aan dit eerst met uw adviseur te bespreken.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="risicos" class="alt">
+  <div class="wrap">
+    <h2>De vier risico's uit uw adviesrapport</h2>
+    <p class="sub">In het adviesrapport staat per risico of u het wilt of moet verzekeren. Deze vier risico's regelen wij op basis van uw advies.</p>
+    <div class="grid4">
+      <div class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.6-7 10-7 10z"/></svg></div>
+        <h3>Arbeidsongeschiktheid</h3><p>Kunt u door ziekte of een ongeval niet (volledig) werken? Een arbeidsongeschiktheids- of woonlastenverzekering vangt het inkomensverlies op.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></div>
+        <h3>Werkloosheid</h3><p>Verliest u onverhoopt uw baan? Een woonlastenverzekering helpt de maandlasten van uw woning te blijven betalen.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div>
+        <h3>Overlijden</h3><p>Een overlijdensrisicoverzekering zorgt dat uw partner of gezin in het huis kan blijven wonen als u overlijdt.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></div>
+        <h3>Opstal</h3><p>Bij een hypotheek is een opstalverzekering vrijwel altijd verplicht. Wij sluiten deze aan op de herbouwwaarde uit uw advies.</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:28px">
+      <b>Adviesrapport uit Blinqx?</b> Adviesrapporten die in Blinqx worden opgesteld bevatten een speciaal <b>Adviseurdirect-adviesformulier</b>. Daarin staan uw keuzes per risico overzichtelijk bij elkaar, zodat wij ze direct en foutloos kunnen overnemen.
+    </div>
+  </div>
+</section>
+
+<section id="schade">
+  <div class="wrap">
+    <h2>Ook uw overige schadeverzekeringen</h2>
+    <p class="sub">Naast de verzekeringen uit uw advies kunt u bij Adviseurdirect.nl ook uw andere particuliere schadeverzekeringen onderbrengen. Handig: alles op één plek.</p>
+    <div class="tags">
+      <span class="tag">Inboedelverzekering</span><span class="tag">Aansprakelijkheid (AVP)</span><span class="tag">Rechtsbijstand</span><span class="tag">Autoverzekering</span><span class="tag">Motor &amp; scooter</span><span class="tag">Reisverzekering</span><span class="tag">Annuleringsverzekering</span><span class="tag">Fietsverzekering</span><span class="tag">Caravan &amp; camper</span><span class="tag">Pleziervaartuig</span><span class="tag">Kostbaarheden</span>
+    </div>
+    <p style="color:var(--muted);font-size:15px;margin-top:22px">Premies zijn afhankelijk van uw situatie en de gekozen verzekeraar: <b>op aanvraag</b>.</p>
+  </div>
+</section>
+
+<section id="upload">
+  <div class="wrap">
+    <h2>Adviesrapport uploaden</h2>
+    <p class="sub">In vijf korte stappen. Heeft uw adviseur uw gegevens al naar ons gestuurd? Dan ontvangt u vanzelf een bericht van ons en hoeft u hier niets te doen.</p>
+
+    <div class="wizard" id="wizard">
+      <div class="wz-head" role="tablist">
+        <div class="wz-tab active" data-i="0"><b>1</b>Uw gegevens</div>
+        <div class="wz-tab" data-i="1"><b>2</b>Adviesrapport</div>
+        <div class="wz-tab" data-i="2"><b>3</b>Risico's</div>
+        <div class="wz-tab" data-i="3"><b>4</b>Overige</div>
+        <div class="wz-tab" data-i="4"><b>5</b>Controle</div>
+      </div>
+      <form id="form" novalidate>
+      <div class="wz-body">
+        <div id="demoBanner" class="demo-banner" hidden>Demomodus: er is nog geen verwerkingsadres ingesteld. Gegevens en bestanden worden <b>niet</b> verzonden en blijven alleen in deze browsersessie.</div>
+
+        <!-- Stap 1 -->
+        <div class="wz-step active" data-step="0">
+          <h3>Uw gegevens</h3>
+          <p class="hint">Zo kunnen wij uw rapport aan u koppelen en contact met u opnemen.</p>
+          <div class="fgrid">
+            <div class="f c2"><label class="l" for="voorletters">Voorletters</label><input type="text" id="voorletters" name="voorletters" autocomplete="given-name" required></div>
+            <div class="f c1"><label class="l" for="tussenvoegsel">Tussenv.</label><input type="text" id="tussenvoegsel" name="tussenvoegsel"></div>
+            <div class="f c3"><label class="l" for="achternaam">Achternaam</label><input type="text" id="achternaam" name="achternaam" autocomplete="family-name" required></div>
+            <div class="f c2"><label class="l" for="geboortedatum">Geboortedatum</label><input type="date" id="geboortedatum" name="geboortedatum" required></div>
+            <div class="f c2"><label class="l" for="postcode">Postcode</label><input type="text" id="postcode" name="postcode" autocomplete="postal-code" placeholder="1234 AB" required></div>
+            <div class="f c1"><label class="l" for="huisnummer">Huisnr.</label><input type="text" id="huisnummer" name="huisnummer" required></div>
+            <div class="f c1"><label class="l" for="toevoeging">Toev.</label><input type="text" id="toevoeging" name="toevoeging"></div>
+            <div class="f c4"><label class="l" for="straat">Straat</label><input type="text" id="straat" name="straat" autocomplete="address-line1" required></div>
+            <div class="f c2"><label class="l" for="woonplaats">Woonplaats</label><input type="text" id="woonplaats" name="woonplaats" autocomplete="address-level2" required></div>
+            <div class="f c3"><label class="l" for="email">E-mailadres</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+            <div class="f c3"><label class="l" for="telefoon">Telefoonnummer</label><input type="tel" id="telefoon" name="telefoon" autocomplete="tel" placeholder="06 12345678" required></div>
+            <div class="f c3"><label class="l" for="adviseur">Naam adviseur / adviesbureau</label><input type="text" id="adviseur" name="adviseur" required></div>
+            <div class="f c3"><label class="l" for="dossier">Dossiernummer adviseur <small>(optioneel)</small></label><input type="text" id="dossier" name="dossier"></div>
+          </div>
+          <p class="err" id="err0"></p>
+        </div>
+
+        <!-- Stap 2 -->
+        <div class="wz-step" data-step="1">
+          <h3>Uw adviesrapport</h3>
+          <p class="hint">Upload het rapport dat u van uw adviseur heeft ontvangen (PDF, max. 20 MB per bestand). Heeft u het Adviseurdirect-adviesformulier los ontvangen? Upload dat dan ook.</p>
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Bestand kiezen of hierheen slepen">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ff5000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+            <p style="margin:10px 0 4px"><strong>Sleep uw adviesrapport hierheen</strong></p>
+            <p style="margin:0;color:var(--muted);font-size:15px">of klik om een bestand te kiezen</p>
+            <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+          </div>
+          <div class="files" id="files"></div>
+          <div class="f" style="margin-top:22px">
+            <label class="l">Is uw rapport opgesteld in Blinqx (met Adviseurdirect-adviesformulier)?</label>
+            <div class="choice">
+              <label><input type="radio" name="bron" value="blinqx"> Ja</label>
+              <label><input type="radio" name="bron" value="anders"> Nee, ander rapport</label>
+              <label><input type="radio" name="bron" value="onbekend" checked> Weet ik niet</label>
+            </div>
+          </div>
+          <p class="err" id="err1"></p>
+        </div>
+
+        <!-- Stap 3 -->
+        <div class="wz-step" data-step="2">
+          <h3>Welke risico's wilt u verzekeren?</h3>
+          <p class="hint">Neem over wat in uw adviesrapport staat. Twijfelt u? Kies "Neem over uit mijn rapport" — wij lezen het dan zelf uit en leggen het aan u voor.</p>
+          <div id="risks"></div>
+          <p class="err" id="err2"></p>
+        </div>
+
+        <!-- Stap 4 -->
+        <div class="wz-step" data-step="3">
+          <h3>Overige schadeverzekeringen <small style="font-weight:400;color:var(--muted);font-size:16px">(optioneel)</small></h3>
+          <p class="hint">Wilt u ook een offerte voor andere particuliere verzekeringen? Vink aan wat u wilt; wij sturen een voorstel. Premies: op aanvraag.</p>
+          <div class="ins-grid" id="insGrid"></div>
+          <div class="f" style="margin-top:20px">
+            <label class="l" for="opmerking">Opmerking of vraag <small>(optioneel)</small></label>
+            <textarea id="opmerking" name="opmerking" rows="3"></textarea>
+          </div>
+        </div>
+
+        <!-- Stap 5 -->
+        <div class="wz-step" data-step="4">
+          <h3>Controleer en verstuur</h3>
+          <p class="hint">Klopt alles? Na verzenden neemt een medewerker binnen 2 werkdagen contact met u op.</p>
+          <div id="summary"></div>
+          <div class="consent"><input type="checkbox" id="c1" name="akkoord_advies"><label for="c1">Ik begrijp dat Adviseurdirect.nl <b>geen advies</b> geeft, maar uitvoert wat ik op basis van het advies van mijn eigen adviseur kies. Wijk ik af van dat advies, dan is dat mijn eigen keuze.</label></div>
+          <div class="consent"><input type="checkbox" id="c2" name="akkoord_privacy"><label for="c2">Ik geef toestemming om mijn adviesrapport en gegevens te verwerken voor het aanvragen van de gekozen verzekeringen, volgens de <a href="#privacy">privacyverklaring</a>.</label></div>
+          <div class="consent"><input type="checkbox" id="c3" name="informeer_adviseur" checked><label for="c3">Houd mijn adviseur op de hoogte van de verzekeringen die ik via Adviseurdirect.nl afsluit. <small style="color:var(--muted)">(optioneel)</small></label></div>
+          <p class="err" id="err4"></p>
+        </div>
+
+        <!-- Klaar -->
+        <div class="wz-step" data-step="5">
+          <div class="done-box">
+            <div class="big"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ff5000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h3 style="font-size:26px">Bedankt, wij gaan voor u aan de slag</h3>
+            <p style="color:var(--muted);max-width:560px;margin:8px auto 18px">Uw referentienummer is</p>
+            <p><span class="ref" id="refNr">—</span></p>
+            <p style="color:var(--muted);max-width:560px;margin:18px auto">U ontvangt een bevestiging per e-mail. Binnen 2 werkdagen nemen wij contact met u op met een voorstel dat aansluit op uw advies.</p>
+            <button type="button" class="btn ghost plain" id="printBtn">Samenvatting printen / bewaren</button>
+          </div>
+        </div>
+      </div>
+      <div class="wz-foot" id="wzFoot">
+        <button type="button" class="btn ghost plain" id="prev" hidden>Vorige</button>
+        <span style="flex:1"></span>
+        <button type="button" class="btn" id="next">Volgende</button>
+      </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap" style="max-width:860px">
+    <h2>Veelgestelde vragen</h2>
+    <p class="sub">Staat uw vraag er niet bij? Neem gerust contact op.</p>
+    <details class="faq"><summary>Moet ik mijn adviseur laten weten dat ik Adviseurdirect.nl gebruik?</summary><p>Dat hoeft niet, maar het is wel handig. Veel adviseurs werken met ons samen en kunnen uw gegevens met één druk op de knop vanuit hun adviesapplicatie naar ons doorsturen. Dan hoeft u zelf niets te uploaden.</p></details>
+    <details class="faq"><summary>Krijg ik bij Adviseurdirect.nl opnieuw advies?</summary><p>Nee. Wij voeren uit wat u op basis van het advies van uw eigen adviseur heeft gekozen. Heeft u vragen over de inhoud van het advies, of wilt u iets anders? Dan verwijzen wij u terug naar uw adviseur.</p></details>
+    <details class="faq"><summary>Wat als ik iets anders wil dan mijn adviseur adviseert?</summary><p>Het blijft uw keuze. Wij leggen vast dat u afwijkt van het advies en raden u aan dit eerst met uw adviseur te bespreken, zodat u de gevolgen goed overziet.</p></details>
+    <details class="faq"><summary>Wat gebeurt er met mijn adviesrapport?</summary><p>Wij gebruiken uw rapport alleen om de gekozen verzekeringen aan te vragen. Het wordt beveiligd opgeslagen en niet gedeeld met anderen dan de verzekeraar(s) die nodig zijn voor uw aanvraag. Zie de privacyverklaring.</p></details>
+    <details class="faq"><summary>Wat kost het?</summary><p>De premie hangt af van uw situatie en de verzekeraar. U ontvangt altijd eerst een voorstel met de premie en eventuele kosten, voordat u iets afsluit. Tarieven: op aanvraag.</p></details>
+    <details class="faq"><summary>Mijn rapport is niet uit Blinqx. Kan ik het toch uploaden?</summary><p>Ja. Elk adviesrapport is welkom. Rapporten uit Blinqx met het Adviseurdirect-adviesformulier kunnen wij alleen sneller verwerken.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Adviseurdirect.nl</h4>
+        <p>Uitvoering van uw financieel advies. Wij sluiten aan op het advies van uw eigen adviseur en regelen de verzekeringen die u kiest.</p>
+      </div>
+      <div>
+        <h4>Navigatie</h4>
+        <a href="#hoe">Hoe het werkt</a><br><a href="#upload">Advies uploaden</a><br><a href="adviseurs.html">Voor adviseurs</a><br><a href="#faq">Veelgestelde vragen</a>
+      </div>
+      <div id="privacy">
+        <h4>Juridisch</h4>
+        <a href="#privacy">Privacyverklaring</a><br><a href="#privacy">Klachtenregeling</a><br><a href="#privacy">Dienstverleningsdocument</a>
+      </div>
+    </div>
+    <div class="legal">
+      Adviseurdirect.nl — AFM-vergunningnummer: <i>[in te vullen]</i> · KvK: <i>[in te vullen]</i> · Kifid-aansluitnummer: <i>[in te vullen]</i><br>
+      Adviseurdirect.nl geeft geen financieel advies en treedt op als bemiddelaar bij het afsluiten van verzekeringen op basis van uw eigen keuze.
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== Configuratie =====
+   ENDPOINT: URL van de eigen beveiligde backend (HTTPS) die multipart/form-data accepteert.
+   Leeg = demomodus: niets wordt verzonden. */
+const CONFIG = { ENDPOINT: "", MAX_MB: 20 };
+
+const fmtEUR = new Intl.NumberFormat('nl-NL',{minimumFractionDigits:0,maximumFractionDigits:0});
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const RISKS = [
+  {key:'ao', title:'Arbeidsongeschiktheid', desc:'AOV of woonlastenverzekering (arbeidsongeschiktheid)', amountLabel:'Verzekerd bedrag per maand', durLabel:null},
+  {key:'ww', title:'Werkloosheid', desc:'Woonlastenverzekering (werkloosheid)', amountLabel:'Verzekerd bedrag per maand', durLabel:null},
+  {key:'orv', title:'Overlijden', desc:'Overlijdensrisicoverzekering', amountLabel:'Verzekerd kapitaal', durLabel:'Looptijd (jaren)'},
+  {key:'opstal', title:'Opstal', desc:'Opstalverzekering voor uw woning', amountLabel:'Herbouwwaarde', durLabel:null},
+];
+const OPTS = [
+  ['advies_ja','Advies: verzekeren — ik wil dit afsluiten'],
+  ['advies_nee','Advies: verzekeren — ik wil dit (nog) niet'],
+  ['geen_advies','Niet geadviseerd'],
+  ['uit_rapport','Neem over uit mijn rapport'],
+];
+const INS = [
+  ['inboedel','Inboedel','Uw spullen in huis'],['avp','Aansprakelijkheid','Schade die u anderen toebrengt'],
+  ['rechtsbijstand','Rechtsbijstand','Hulp bij juridische conflicten'],['auto','Auto','WA, beperkt of allrisk'],
+  ['motor','Motor / scooter','Ook bromfiets'],['reis','Reis','Doorlopend of kortlopend'],
+  ['annulering','Annulering','Bij onverwachte annulering'],['fiets','Fiets / e-bike','Diefstal en schade'],
+  ['caravan','Caravan / camper','Ook inboedel'],['boot','Pleziervaartuig','Sloep, zeil- of motorboot'],
+  ['kostbaarheden','Kostbaarheden','Sieraden, kunst, apparatuur'],
+];
+
+// Risico-blokken
+$('#risks').innerHTML = RISKS.map(r=>`
+  <div class="risk" data-risk="${r.key}">
+    <div class="risk-h"><div class="ico" style="width:38px;height:38px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg></div>
+      <div><h4>${r.title}</h4><p>${r.desc}</p></div></div>
+    <div class="choice">${OPTS.map(([v,t])=>`<label><input type="radio" name="risk_${r.key}" value="${v}"> ${t}</label>`).join('')}</div>
+    <div class="extra fgrid">
+      <div class="f c2"><label class="l" for="amt_${r.key}">${r.amountLabel} <small>(uit rapport, optioneel)</small></label><div class="euro"><input type="text" inputmode="numeric" class="eur" id="amt_${r.key}" name="bedrag_${r.key}" placeholder="0"></div></div>
+      ${r.durLabel?`<div class="f c2"><label class="l" for="dur_${r.key}">${r.durLabel}</label><input type="text" inputmode="numeric" id="dur_${r.key}" name="looptijd_${r.key}"></div>`:''}
+      ${r.key!=='opstal'?`<div class="f c2"><label class="l" for="wie_${r.key}">Voor wie</label><select id="wie_${r.key}" name="wie_${r.key}"><option>Mijzelf</option><option>Mijn partner</option><option>Ons beiden</option></select></div>`:''}
+    </div>
+  </div>`).join('');
+$$('#risks .risk').forEach(box=>{
+  box.addEventListener('change',e=>{
+    if(e.target.type==='radio') box.classList.toggle('want', e.target.value==='advies_ja');
+  });
+});
+$('#insGrid').innerHTML = INS.map(([v,t,s])=>`<label class="ins"><input type="checkbox" name="overig" value="${v}"><div><b>${t}</b><span>${s}</span></div></label>`).join('');
+
+// Euro-invoer met duizendtalscheiding
+document.addEventListener('input',e=>{
+  if(!e.target.classList.contains('eur')) return;
+  const el=e.target, digits=el.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'');
+  el.value = digits ? fmtEUR.format(+digits) : '';
+});
+
+// Bestanden
+let files=[];
+const drop=$('#drop'), fileIn=$('#file');
+drop.addEventListener('click',()=>fileIn.click());
+drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileIn.click();}});
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+fileIn.addEventListener('change',()=>{addFiles(fileIn.files);fileIn.value='';});
+function addFiles(list){
+  const errs=[];
+  for(const f of list){
+    const isPdf = f.type==='application/pdf' || /\.pdf$/i.test(f.name);
+    if(!isPdf){errs.push(`${f.name}: alleen PDF-bestanden`);continue;}
+    if(f.size>CONFIG.MAX_MB*1048576){errs.push(`${f.name}: groter dan ${CONFIG.MAX_MB} MB`);continue;}
+    if(!files.some(x=>x.name===f.name&&x.size===f.size)) files.push(f);
+  }
+  $('#err1').textContent=errs.join(' · ');
+  renderFiles();
+}
+function renderFiles(){
+  $('#files').innerHTML = files.map((f,i)=>`<div class="file"><span>📄 ${esc(f.name)} <small style="color:var(--muted)">(${(f.size/1048576).toLocaleString('nl-NL',{maximumFractionDigits:1})} MB)</small></span><button type="button" data-rm="${i}">Verwijderen</button></div>`).join('');
+}
+$('#files').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i!==undefined){files.splice(+i,1);renderFiles();}});
+
+// Wizard
+let step=0; const LAST=4;
+const tabs=$$('.wz-tab'), steps=$$('.wz-step');
+function show(i){
+  step=i;
+  steps.forEach(s=>s.classList.toggle('active',+s.dataset.step===i));
+  tabs.forEach((t,k)=>{t.classList.toggle('active',k===i);t.classList.toggle('done',k<i||i>LAST);});
+  $('#prev').hidden = i===0 || i>LAST;
+  $('#next').textContent = i===LAST ? 'Verzenden' : 'Volgende';
+  $('#wzFoot').hidden = i>LAST;
+  if(i===LAST) buildSummary();
+  $('#wizard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function validate(i){
+  const box=steps[i]; let ok=true; const msgs=[];
+  $$('[required]',box).forEach(el=>{
+    const v=el.value.trim(); let bad=!v;
+    if(!bad&&el.type==='email') bad=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(!bad&&el.id==='postcode') bad=!/^\d{4}\s?[a-zA-Z]{2}$/.test(v);
+    if(!bad&&el.id==='telefoon') bad=v.replace(/\D/g,'').length<10;
+    el.classList.toggle('invalid',bad); if(bad) ok=false;
+  });
+  if(i===0&&!ok) msgs.push('Vul de gemarkeerde velden (correct) in.');
+  if(i===1&&!files.length){ok=false;msgs.push('Upload minimaal één adviesrapport (PDF).');}
+  if(i===2){
+    const missing=RISKS.filter(r=>!$(`input[name=risk_${r.key}]:checked`));
+    if(missing.length){ok=false;msgs.push('Maak een keuze bij: '+missing.map(r=>r.title).join(', ')+'.');}
+  }
+  if(i===4&&!($('#c1').checked&&$('#c2').checked)){ok=false;msgs.push('Vink de eerste twee verklaringen aan om te kunnen verzenden.');}
+  const e=$('#err'+i); if(e) e.textContent=msgs.join(' ');
+  return ok;
+}
+function data(){
+  const fd=new FormData($('#form'));
+  const g=k=>(fd.get(k)||'').toString().trim();
+  const naam=[g('voorletters'),g('tussenvoegsel'),g('achternaam')].filter(Boolean).join(' ');
+  const adres=`${g('straat')} ${g('huisnummer')}${g('toevoeging')?' '+g('toevoeging'):''}, ${g('postcode').toUpperCase()} ${g('woonplaats')}`;
+  const risks=RISKS.map(r=>{
+    const v=g('risk_'+r.key); const opt=OPTS.find(o=>o[0]===v);
+    return {key:r.key,title:r.title,keuze:v,label:opt?opt[1]:'—',bedrag:g('bedrag_'+r.key),looptijd:g('looptijd_'+r.key),wie:g('wie_'+r.key)};
+  });
+  const overig=fd.getAll('overig').map(v=>INS.find(x=>x[0]===v)[1]);
+  return {g,naam,adres,risks,overig,fd};
+}
+function buildSummary(){
+  const d=data();
+  const bron={blinqx:'Blinqx (met Adviseurdirect-formulier)',anders:'Ander adviesrapport',onbekend:'Onbekend'}[d.g('bron')];
+  $('#summary').innerHTML=`
+    <div class="summary"><h5>Gegevens</h5><dl>
+      <dt>Naam</dt><dd>${esc(d.naam)}</dd><dt>Geboortedatum</dt><dd>${esc(d.g('geboortedatum')?new Date(d.g('geboortedatum')).toLocaleDateString('nl-NL'):'')}</dd>
+      <dt>Adres</dt><dd>${esc(d.adres)}</dd><dt>E-mail</dt><dd>${esc(d.g('email'))}</dd><dt>Telefoon</dt><dd>${esc(d.g('telefoon'))}</dd>
+      <dt>Adviseur</dt><dd>${esc(d.g('adviseur'))}${d.g('dossier')?' — dossier '+esc(d.g('dossier')):''}</dd></dl></div>
+    <div class="summary"><h5>Adviesrapport</h5><dl>
+      <dt>Bestand(en)</dt><dd>${files.map(f=>esc(f.name)).join('<br>')}</dd><dt>Bron</dt><dd>${esc(bron)}</dd></dl></div>
+    <div class="summary"><h5>Risico's</h5><dl>
+      ${d.risks.map(r=>`<dt>${r.title}</dt><dd>${esc(r.label)}${r.keuze==='advies_ja'&&r.bedrag?` — € ${esc(r.bedrag)}`:''}${r.looptijd?`, ${esc(r.looptijd)} jaar`:''}${r.wie&&r.keuze==='advies_ja'?` (${esc(r.wie.toLowerCase())})`:''}</dd>`).join('')}</dl></div>
+    <div class="summary"><h5>Overige verzekeringen</h5><dl><dt>Offerte gewenst</dt><dd>${d.overig.length?esc(d.overig.join(', ')):'Geen'}</dd>
+      ${d.g('opmerking')?`<dt>Opmerking</dt><dd>${esc(d.g('opmerking'))}</dd>`:''}</dl></div>
+    ${d.risks.some(r=>r.keuze==='advies_nee')?`<div class="callout amber"><b>Let op:</b> u kiest er bij één of meer risico's voor om af te wijken van het advies. Wij leggen dit vast. Bespreek de gevolgen bij voorkeur met uw adviseur.</div>`:''}`;
+}
+function refNr(){
+  const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const r=crypto.getRandomValues(new Uint8Array(6));
+  return 'AD-'+new Date().getFullYear()+'-'+[...r].map(x=>a[x%a.length]).join('');
+}
+async function submit(){
+  const d=data(); const ref=refNr();
+  d.fd.delete('file'); files.forEach(f=>d.fd.append('adviesrapport',f,f.name));
+  d.fd.append('referentie',ref); d.fd.append('bron_kanaal','website-upload');
+  const btn=$('#next'); btn.disabled=true; btn.textContent='Bezig met verzenden…';
+  try{
+    if(CONFIG.ENDPOINT){
+      const res=await fetch(CONFIG.ENDPOINT,{method:'POST',body:d.fd});
+      if(!res.ok) throw new Error('HTTP '+res.status);
+    }
+    $('#refNr').textContent=ref; show(5);
+  }catch(err){
+    $('#err4').textContent='Verzenden is niet gelukt. Probeer het later opnieuw of neem contact met ons op.';
+  }finally{btn.disabled=false;btn.textContent='Verzenden';}
+}
+$('#next').addEventListener('click',()=>{ if(!validate(step)) return; step===LAST?submit():show(step+1); });
+$('#prev').addEventListener('click',()=>show(step-1));
+$('#form').addEventListener('submit',e=>e.preventDefault());
+if(!CONFIG.ENDPOINT) $('#demoBanner').hidden=false;
+
+// Printen via window.open (werkt ook in iframes, bv. Google Sites)
+$('#printBtn').addEventListener('click',()=>{
+  buildSummary();
+  const w=window.open('','_blank');
+  if(!w){alert('Sta pop-ups toe om te printen.');return;}
+  w.document.write(`<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Samenvatting ${esc($('#refNr').textContent)}</title>
+  <style>body{font-family:system-ui,Arial,sans-serif;color:#004365;max-width:760px;margin:30px auto;padding:0 20px}h1{color:#004365;font-size:22px}
+  .summary{border:1px solid #dbe3ea;border-radius:8px;margin-bottom:14px}.summary h5{margin:0;padding:8px 12px;background:#f1f5f8;color:#004365;font-size:13px;text-transform:uppercase}
+  dl{margin:0;padding:8px 12px;display:grid;grid-template-columns:200px 1fr;gap:4px 12px;font-size:14px}dt{color:#5b6b7a}dd{margin:0}.callout{border-left:4px solid #ff5000;background:#fbede6;padding:10px 14px;font-size:14px}
+  small{color:#5b6b7a}</style></head><body><h1>Adviseurdirect.nl — samenvatting aanvraag</h1>
+  <p>Referentie: <b>${esc($('#refNr').textContent)}</b> · ${new Date().toLocaleDateString('nl-NL')}</p>${$('#summary').innerHTML}
+  <p><small>Adviseurdirect.nl geeft geen advies, maar voert uit wat u op basis van het advies van uw eigen adviseur heeft gekozen.</small></p>
+  <script>window.onload=()=>{window.print();}<\/script></body></html>`);
+  w.document.close();
+});
+tabs.forEach(t=>t.addEventListener('click',()=>{const i=+t.dataset.i; if(i<step) show(i);}));
+</script>
+</body>
+</html>
