@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adviseurdirect.nl — Uw advies, direct geregeld</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#004365">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adviseurdirect.nl">
+<meta property="og:title" content="Uw advies is klaar. Wij regelen de rest.">
+<meta property="og:description" content="Upload het adviesrapport van uw eigen adviseur. Wij sluiten de verzekeringen af die u samen heeft gekozen.">
+<meta property="og:url" content="https://adviseurdirect.nl/">
+<meta property="og:image" content="https://adviseurdirect.nl/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Upload het adviesrapport van uw financieel adviseur en sluit de geadviseerde verzekeringen af voor arbeidsongeschiktheid, werkloosheid, overlijden en uw woning. Adviseurdirect.nl sluit aan op het advies van uw eigen adviseur.">
 <style>
 :root{
@@ -179,6 +191,8 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding
   h2{font-size:30px}
   .btn{font-size:16px}
 }
+.logo img{display:block;height:40px;width:auto}
+@media(max-width:600px){.logo img{height:32px}}
 </style>
 </head>
 <body>
@@ -187,8 +201,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding
   <div class="audience"><div class="wrap"><a href="index.html" class="on">Particulier</a><a href="adviseurs.html">Adviseur</a></div></div>
   <div class="wrap bar">
     <a class="logo" href="#top" aria-label="Adviseurdirect.nl">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="17" fill="#004365"/><path d="M9 23l5.5-12h1.6L22 23M11.3 18.5h8.8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25.5" cy="10.5" r="3" fill="#ff5000"/></svg>
-      <b style="font-weight:800">Adviseur<span>direct</span>.nl</b>
+      <img src="assets/logo-blauw.svg" alt="Adviseurdirect.nl" height="40">
     </a>
     <nav class="main">
       <a href="#hoe">Hoe het werkt</a>
@@ -393,6 +406,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding
           <div id="summary"></div>
           <div class="consent"><input type="checkbox" id="c1" name="akkoord_advies"><label for="c1">Ik begrijp dat Adviseurdirect.nl <b>geen advies</b> geeft, maar uitvoert wat ik op basis van het advies van mijn eigen adviseur kies. Wijk ik af van dat advies, dan is dat mijn eigen keuze.</label></div>
           <div class="consent"><input type="checkbox" id="c2" name="akkoord_privacy"><label for="c2">Ik geef toestemming om mijn adviesrapport en gegevens te verwerken voor het aanvragen van de gekozen verzekeringen, volgens de <a href="#privacy">privacyverklaring</a>.</label></div>
+          <div class="consent"><input type="checkbox" id="c4" name="whatsapp_optin"><label for="c4">Houd mij op de hoogte van mijn aanvraag via <b>WhatsApp</b> op het opgegeven telefoonnummer. Afmelden kan altijd met STOP. <small style="color:var(--muted)">(optioneel)</small></label></div>
           <div class="consent"><input type="checkbox" id="c3" name="informeer_adviseur" checked><label for="c3">Houd mijn adviseur op de hoogte van de verzekeringen die ik via Adviseurdirect.nl afsluit. <small style="color:var(--muted)">(optioneel)</small></label></div>
           <p class="err" id="err4"></p>
         </div>

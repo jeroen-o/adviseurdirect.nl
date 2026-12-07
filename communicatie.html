@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merk &amp; communicatie — Adviseurdirect.nl</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#004365">
+
+<style>
+:root{
+  --navy:#004365;--navy-2:#0a5a82;--teal:#ff5000;--teal-d:#e04600;--teal-l:#fbede6;--amber:#ff5000;
+  --mint:#eef5f1;--warm:#fbf6f2;
+  --ink:#004365;--muted:#4f6f82;--line:#d9e4ea;--bg:#fff;--card:#fff;--err:#c0262d;--ok:#0f7b4b;
+  --r:24px;--shadow:none;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-weight:400;color:var(--ink);background:var(--bg);line-height:1.6;font-size:18px}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.3px}
+a{color:var(--navy-2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 0 var(--line)}
+.audience{background:var(--warm);font-size:14px}
+.audience .wrap{display:flex;gap:4px;height:44px;align-items:stretch}
+.audience a{display:flex;align-items:center;padding:0 22px;text-decoration:none;color:var(--muted)}
+.audience a.on{color:var(--navy);font-weight:700;border-bottom:2px solid var(--navy)}
+header.top .bar{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);text-decoration:none;font-size:20px;letter-spacing:-.3px}
+.logo svg{flex:none}
+.logo span{color:var(--teal)}
+nav.main{display:flex;align-items:center}
+nav.main a{margin-left:24px;text-decoration:none;color:var(--ink);font-size:16px;white-space:nowrap}
+nav.main a:hover{color:var(--teal)}
+nav.main a.btn{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--teal);color:#fff;border:2px solid var(--teal);border-radius:9999px;padding:8px 8px 8px 24px;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;transition:background .15s;font-family:inherit}
+.btn:after{content:"";width:38px;height:38px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23004365' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;flex:none}
+.btn:hover{background:var(--teal-d);border-color:var(--teal-d)}
+.btn.ghost{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn.ghost:after{background-color:var(--teal-l)}
+.btn.ghost:hover{background:var(--teal-l)}
+.btn.plain{padding:12px 24px}.btn.plain:after{display:none}
+.btn.light{background:var(--teal);color:#fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.promo{background:var(--mint);border-radius:999px;margin:28px auto 0;display:flex;gap:22px;align-items:center;padding:16px 30px;font-size:16px}
+.promo b{white-space:nowrap}
+.promo a{color:var(--teal);font-weight:700;margin-left:auto;white-space:nowrap}
+.hero{background:#fff;color:var(--navy);padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:48px;line-height:1.1;margin:0 0 18px;letter-spacing:-.8px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p.lead{font-size:19px;margin:0 0 28px;max-width:560px}
+.hero-visual{position:relative;background:var(--navy);border-radius:32px;padding:56px 40px 56px 90px;clip-path:ellipse(120% 100% at 100% 50%)}
+.hero-visual:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--teal);opacity:.9}
+.hero-visual:after{content:"";position:absolute;left:30%;bottom:-90px;width:260px;height:260px;border-radius:50%;background:var(--navy-2)}
+.hero-visual .hero-card{position:relative;z-index:1}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .note{font-size:15px;color:var(--muted);margin-top:18px}
+.hero-card{background:#fff;color:var(--ink);border-radius:24px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.hero-card h3{margin:0 0 4px;font-size:16px;color:var(--muted);font-weight:600}
+.hero-card .doc{display:flex;align-items:center;gap:12px;padding:12px;border:1px dashed var(--line);border-radius:10px;margin:12px 0 16px;font-size:15px}
+.risk-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.risk-row:last-child{border:0}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--teal-l);color:var(--teal)}
+.pill.warn{background:#fff3e0;color:#9a5b00}
+section{padding:72px 0}
+section.alt{background:var(--warm)}
+h2{font-size:40px;line-height:1.15;margin:0 0 14px;color:var(--navy);letter-spacing:-.6px}
+.sub{color:var(--muted);font-size:18px;max-width:720px;margin:0 0 40px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--card);border:0;border-radius:var(--r);padding:30px;box-shadow:var(--shadow)}
+section:not(.alt) .card{background:var(--teal-l)}
+.card h3{margin:14px 0 8px;font-size:22px;color:var(--navy)}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.step-n{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
+.ico{width:48px;height:48px;border-radius:50%;background:var(--teal-l);display:grid;place-items:center;color:var(--teal)}
+.alt .ico{background:#fff}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.check{list-style:none;padding:0;margin:0}
+.check li{padding:8px 0 8px 32px;position:relative}
+.check li:before{content:"";position:absolute;left:0;top:12px;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%23ff5000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.check.no li:before{border-radius:50%;background:#fdecea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' fill='none' stroke='%23b42318' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.callout{background:var(--mint);border-radius:24px;padding:20px 26px;font-size:16px}
+.callout.amber{background:var(--teal-l)}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{background:var(--teal-l);border-radius:32px;padding:12px 20px;font-size:16px}
+
+/* Upload-wizard */
+#upload{background:#fff}
+.wizard{background:#fff;border:2px solid var(--teal-l);border-radius:32px;overflow:hidden}
+.wz-head{display:flex;border-bottom:1px solid var(--line);background:var(--warm);overflow-x:auto}
+.wz-tab{flex:1;min-width:130px;padding:16px 12px;text-align:center;font-size:14px;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+.wz-tab b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;margin-right:6px}
+.wz-tab.active{color:var(--navy);border-color:var(--teal)}
+.wz-tab.active b,.wz-tab.done b{background:var(--teal);color:#fff}
+.wz-body{padding:32px}
+.wz-step{display:none}
+.wz-step.active{display:block}
+.wz-step h3{margin:0 0 6px;color:var(--navy);font-size:22px}
+.wz-step .hint{color:var(--muted);margin:0 0 24px;font-size:15.5px}
+.fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 18px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.c2{grid-column:span 2}.f.c3{grid-column:span 3}.f.c4{grid-column:span 4}.f.c6{grid-column:span 6}.f.c1{grid-column:span 1}
+label.l{font-size:14px;font-weight:600;color:var(--ink)}
+label.l small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,67,101,.15)}
+.invalid{border-color:var(--err)!important}
+.err{color:var(--err);font-size:13px;min-height:0}
+.euro{position:relative}
+.euro:before{content:"€";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px}
+.euro input{padding-left:30px;text-align:right}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;font-size:15px;background:#fff}
+.choice input{accent-color:var(--teal)}
+.choice label:has(input:checked){border-color:var(--teal);background:var(--teal-l)}
+.drop{border:2px dashed #b7c6d3;border-radius:24px;padding:36px 20px;text-align:center;background:var(--warm);cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--teal);background:var(--teal-l)}
+.drop strong{color:var(--navy)}
+.files{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.file{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px}
+.file button{background:none;border:0;color:var(--err);cursor:pointer;font-size:14px}
+.risk{border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:16px;background:#fff}
+.risk-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.risk-h h4{margin:0;font-size:18px;color:var(--navy)}
+.risk-h p{margin:0;font-size:14px;color:var(--muted)}
+.risk .extra{display:none;margin-top:14px}
+.risk.want .extra{display:grid}
+.ins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ins{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;background:#fff}
+.ins:has(input:checked){border-color:var(--teal);background:var(--teal-l)}
+.ins input{margin-top:4px;accent-color:var(--teal);width:18px;height:18px}
+.ins b{display:block;font-size:15.5px;color:var(--navy)}
+.ins span{font-size:13.5px;color:var(--muted)}
+.wz-foot{display:flex;justify-content:space-between;align-items:center;padding:20px 32px;border-top:1px solid var(--line);background:var(--warm)}
+.summary{border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:20px}
+.summary h5{margin:0;padding:10px 16px;background:#f1f5f8;font-size:14px;color:var(--navy);text-transform:uppercase;letter-spacing:.5px}
+.summary dl{margin:0;padding:8px 16px;display:grid;grid-template-columns:220px 1fr;gap:6px 16px;font-size:15px}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0}
+.consent{display:flex;gap:12px;align-items:flex-start;padding:12px 0;font-size:15px}
+.consent input{margin-top:5px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.done-box{text-align:center;padding:30px 10px}
+.done-box .big{width:72px;height:72px;border-radius:50%;background:var(--teal-l);display:grid;place-items:center;margin:0 auto 18px}
+.ref{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f1f5f8;padding:6px 12px;border-radius:8px;font-size:18px;letter-spacing:1px}
+.demo-banner{background:#fbede6;border:1px solid #f6d49a;color:#7a4a00;padding:10px 16px;border-radius:10px;font-size:14px;margin-bottom:20px}
+details.faq{background:#fff;border:0;border-radius:20px;padding:0 20px;margin-bottom:12px}
+details.faq summary{cursor:pointer;padding:18px 0;font-weight:600;color:var(--navy);list-style:none;display:flex;justify-content:space-between}
+details.faq summary:after{content:"+";font-size:22px;color:var(--teal);line-height:1}
+details.faq[open] summary:after{content:"–"}
+details.faq p{margin:0 0 18px;color:var(--muted)}
+footer{background:var(--navy);color:#cfe0ea;border-radius:40px 40px 0 0;padding:48px 0 30px;font-size:14.5px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer a{color:#fff;text-decoration:none}
+footer h4{color:#fff;margin:0 0 10px}
+footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:18px;font-size:13px;opacity:.85}
+@media(max-width:900px){
+  .hero .wrap,.split{grid-template-columns:1fr}
+  .grid3,.grid4,.ins-grid{grid-template-columns:1fr 1fr}
+  nav.main a:not(.btn){display:none}
+  .hero h1{font-size:36px}
+  .split>*,.hero .wrap>*,.grid3>*,.grid4>*{min-width:0}
+  .summary dl{grid-template-columns:1fr}
+  .hero-visual{clip-path:none;padding:40px 24px}
+  .promo{border-radius:24px;flex-wrap:wrap;gap:6px 16px}
+  .audience a{padding:0 12px}
+  footer .cols{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .wrap{padding:0 16px}
+  .logo{font-size:17px;gap:8px}.logo svg{width:28px;height:28px}
+  nav.main a.btn{margin-left:8px;padding:8px 14px;font-size:14px}
+  .grid3,.grid4,.ins-grid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .f.c1,.f.c2,.f.c3,.f.c4,.f.c6{grid-column:span 1}
+  .wz-body{padding:22px 16px}.wz-foot{padding:16px}
+  .summary dl{grid-template-columns:1fr}
+  section{padding:52px 0}
+  h2{font-size:30px}
+  .btn{font-size:16px}
+}
+pre.code{background:#00324c;color:#e6f0f5;border-radius:20px;padding:22px;font-size:13px;line-height:1.5;overflow-x:auto;margin:0 0 10px}
+
+.logo img{display:block;height:40px;width:auto}
+code{background:var(--teal-l);color:var(--navy);padding:1px 7px;border-radius:6px;font-size:.88em}
+.tbl-wrap{overflow-x:auto;background:#fff;border-radius:24px}
+.tbl{width:100%;border-collapse:collapse;font-size:16px;min-width:760px}
+.tbl th{text-align:left;padding:16px 18px;background:var(--navy);color:#fff;font-weight:600}
+.tbl td{padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.ch{display:inline-block;font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px;white-space:nowrap;margin:2px 4px 2px 0}
+.ch.wa{background:#dff5e6;color:#11743a}.ch.fb{background:#e3ebfb;color:#1d4fb0}.ch.li{background:#e1eef7;color:#0a5a82}
+.ch.em{background:var(--teal-l);color:#b33a00}.ch.adv{background:var(--navy);color:#fff}.ch.tel{background:#eee;color:#444}
+.flow{display:grid;grid-template-columns:280px 40px 1fr;gap:0;align-items:start}
+.lane{display:flex;flex-direction:column;gap:14px;position:sticky;top:140px}
+.node{border-radius:20px;padding:18px 20px;background:var(--teal-l)}
+.node small{display:block;color:var(--teal);font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+.node b{display:block;font-size:17px}.node span{font-size:14px;color:var(--muted)}
+.arrow{align-self:stretch;position:relative}
+.arrow:before{content:"";position:absolute;left:50%;top:30px;bottom:30px;border-left:3px dashed var(--teal)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps li{display:grid;grid-template-columns:92px 1fr;gap:16px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:16px 20px}
+.steps .t{background:var(--navy);color:#fff;border-radius:99px;font-weight:700;font-size:14px;display:grid;place-items:center;height:34px}
+.steps b{font-size:18px}.steps p{margin:4px 0 8px;color:var(--muted);font-size:15.5px}
+.wa-split{display:grid;grid-template-columns:380px 1fr;gap:32px;align-items:start}
+.phone{background:#111;border-radius:42px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.25);position:sticky;top:140px}
+.ph-top{background:#075e54;color:#fff;border-radius:32px 32px 0 0;padding:16px 18px;display:flex;gap:10px;align-items:center}
+.ph-top img{border-radius:50%;background:#fff}.ph-top small{display:block;opacity:.8;font-size:12px}
+.ph-body{background:#efeae2;border-radius:0 0 32px 32px;padding:14px;min-height:520px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.45}
+.day{align-self:center;background:#fff;border-radius:8px;padding:2px 10px;font-size:12px;color:#555}
+.msg{max-width:86%;padding:8px 12px 18px;border-radius:12px;position:relative;color:#111;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg.in{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.msg.out{background:#d9fdd3;align-self:flex-end;border-top-right-radius:2px}
+.msg .tm{position:absolute;right:10px;bottom:3px;font-size:11px;color:#777}
+.qr{display:flex;gap:6px;flex-wrap:wrap}
+.qr span{background:#fff;color:#027eb5;border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600;flex:1;text-align:center}
+.tpl{background:#fff;border-radius:18px;margin-bottom:10px}
+.tpl summary{cursor:pointer;list-style:none;padding:14px 18px;display:flex;gap:12px;align-items:center}
+.tpl summary b{flex:1}
+.cat{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px}
+.cat.utility{background:#dff5e6;color:#11743a}.cat.marketing{background:var(--teal-l);color:#b33a00}.cat.service{background:#e1eef7;color:#0a5a82}
+.tpl-b{padding:0 18px 18px}.trig{margin:0 0 10px;font-size:14.5px;color:var(--muted)}
+.bubble{background:#efeae2;border-radius:14px;padding:14px 16px;font-size:15.5px;color:#111}
+.tpl .qr{margin-top:8px}.tpl .qr span{border:1px solid #dde}
+.var{background:#fff3b0;border-radius:4px;padding:0 4px;font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.post{margin:0;background:#fff;border:1.5px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.post-h{display:flex;gap:10px;align-items:center;padding:14px 16px 0}.post-h img{border-radius:50%}
+.post-h small{display:block;color:var(--muted);font-size:12.5px}
+.post p{padding:10px 16px;margin:0;font-size:15px;flex:1}
+.post>img{width:100%;display:block;border-top:1px solid var(--line)}
+.h3{color:var(--navy);font-size:22px;margin:34px 0 14px}
+.assets{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.asset{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--navy);background:var(--warm);border-radius:20px;padding:14px}
+.asset.wide{grid-column:span 2}
+.asset .pv{background:#fff;border-radius:14px;height:150px;display:grid;place-items:center;padding:16px;margin-bottom:8px;overflow:hidden}
+.asset .pv.dark{background:var(--navy)}.asset .pv img{max-width:100%;max-height:100%}
+.asset .pv.img{padding:0}.asset .pv.img img{width:100%;height:100%;object-fit:cover}
+.asset small{color:var(--muted)}
+@media(max-width:900px){.flow,.wa-split{grid-template-columns:1fr}.arrow{height:30px}.arrow:before{top:0;bottom:0}.lane,.phone{position:static}.posts{grid-template-columns:1fr}.assets{grid-template-columns:1fr 1fr}.phone{max-width:380px}}
+@media(max-width:600px){.assets{grid-template-columns:1fr}.asset.wide{grid-column:span 1}.steps li{grid-template-columns:1fr}.steps .t{justify-self:start;padding:0 14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="audience"><div class="wrap"><a href="index.html">Particulier</a><a href="adviseurs.html">Adviseur</a><a href="communicatie.html" class="on">Merk &amp; communicatie</a></div></div>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="Adviseurdirect.nl"><img src="assets/logo-blauw.svg" alt="Adviseurdirect.nl" height="40"></a>
+    <nav class="main">
+      <a href="#stroom">Klantstroom</a>
+      <a href="#whatsapp">WhatsApp</a>
+      <a href="#facebook">Facebook</a>
+      <a href="#linkedin">LinkedIn</a>
+      <a href="#merk" class="btn plain">Merkbestanden</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:40px">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <h1>Communicatiestroom<br><em>WhatsApp · Facebook · LinkedIn</em></h1>
+      <p class="lead" style="max-width:820px">Intern werkdocument: welk kanaal wanneer, met welke boodschap, voor welke doelgroep. WhatsApp voor de één-op-één klantcommunicatie na het advies, Facebook voor consumenten, LinkedIn voor adviseurs.</p>
+      <div class="callout amber" style="max-width:820px"><b>Let op:</b> deze pagina staat publiek online (GitHub Pages) maar wordt niet geïndexeerd en is niet gelinkt vanuit de site.</div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="kanalen">
+  <div class="wrap">
+    <h2>Kanalen in één oogopslag</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Kanaal</th><th>Doelgroep</th><th>Doel</th><th>Toon</th><th>Ritme</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ch wa">WhatsApp</span></td><td>Klant van de adviseur (na opt-in)</td><td>Uitvoering advies: status, voorstel, herinnering, polis, nazorg</td><td>Persoonlijk, kort, u-vorm</td><td>Gebeurtenis-gedreven</td></tr>
+        <tr><td><span class="ch fb">Facebook</span></td><td>Consumenten 25–55, (net) woningkopers</td><td>Bekendheid, uitleg "advies → uitvoering", verkeer naar upload</td><td>Helder, geruststellend</td><td>2× per week</td></tr>
+        <tr><td><span class="ch li">LinkedIn</span></td><td>Financieel adviseurs, kantoorhouders, Blinqx-gebruikers</td><td>Adviseurs laten aansluiten, Blinqx-knop activeren</td><td>Zakelijk, vakinhoudelijk</td><td>2× per week + persoonlijke posts</td></tr>
+        <tr><td><span class="ch em">E-mail</span></td><td>Klant + adviseur</td><td>Formele stukken: voorstel, dienstverleningsdocument, polis</td><td>Formeel</td><td>Bij elke formele stap</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="stroom">
+  <div class="wrap">
+    <h2>Klantstroom na het advies</h2>
+    <p class="sub">Twee instroomroutes komen samen in één stroom. Per stap: trigger, kanaal en bericht-ID (zie WhatsApp-templates hieronder).</p>
+    <div class="flow">
+      <div class="lane">
+        <div class="node in"><small>Route A</small><b>Klant uploadt adviesrapport</b><span>adviseurdirect.nl/#upload</span></div>
+        <div class="node in"><small>Route B</small><b>Adviseur klikt "Verstuur" in Blinqx</b><span>NAWTE + automatisch formulier</span></div>
+      </div>
+      <div class="arrow"></div>
+      <ol class="steps">
+        <li><div class="t">T0</div><div><b>Ontvangst &amp; opt-in</b><p>A: bevestiging met referentie (<code>WA-02</code> + e-mail). B: welkomstbericht namens adviseur (<code>WA-01</code>); adviseur krijgt ontvangstbevestiging.</p><div class="chips"><span class="ch wa">WhatsApp</span><span class="ch em">E-mail</span><span class="ch adv">Adviseur</span></div></div></li>
+        <li><div class="t">T+1 wd</div><div><b>Voorstel conform advies</b><p>Voorstel per risico met premie en voorwaarden; formeel per e-mail, aankondiging via <code>WA-03</code>.</p><div class="chips"><span class="ch wa">WhatsApp</span><span class="ch em">E-mail</span></div></div></li>
+        <li><div class="t">T+4 wd</div><div><b>Herinnering</b><p>Alleen als het voorstel nog open staat (<code>WA-04</code>). Na 2e herinnering: telefonisch contact en melding aan adviseur.</p><div class="chips"><span class="ch wa">WhatsApp</span><span class="ch tel">Telefoon</span></div></div></li>
+        <li><div class="t">Akkoord</div><div><b>Akkoord of afwijking</b><p>Akkoord → aanvraag. Wijkt de klant af van het advies: vastleggen, bevestigen (<code>WA-07</code>) en terugmelden aan adviseur.</p><div class="chips"><span class="ch wa">WhatsApp</span><span class="ch adv">Adviseur</span></div></div></li>
+        <li><div class="t">Aanvraag</div><div><b>Aanvraag bij verzekeraar</b><p>Statusupdate <code>WA-05</code>. Bij medische acceptatie (AOV/ORV): uitleg over gezondheidsverklaring — uitsluitend via beveiligde omgeving, nooit via WhatsApp.</p><div class="chips"><span class="ch wa">WhatsApp</span><span class="ch em">Portaal</span></div></div></li>
+        <li><div class="t">Polis</div><div><b>Polis ontvangen</b><p><code>WA-06</code> + polisdocumenten per e-mail. Adviseur ontvangt overzicht afgesloten / niet afgesloten.</p><div class="chips"><span class="ch wa">WhatsApp</span><span class="ch em">E-mail</span><span class="ch adv">Adviseur</span></div></div></li>
+        <li><div class="t">T+30 d</div><div><b>Nazorg &amp; overige schade</b><p>Alleen bij marketing-opt-in: aanbod check overige schadeverzekeringen (<code>WA-08</code>).</p><div class="chips"><span class="ch wa">WhatsApp</span></div></div></li>
+        <li><div class="t">Jaarlijks</div><div><b>Jaarlijkse check</b><p>Klopt de dekking nog bij de situatie? Bij gewijzigde situatie: terugverwijzen naar adviseur (<code>WA-09</code>).</p><div class="chips"><span class="ch wa">WhatsApp</span><span class="ch adv">Adviseur</span></div></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="whatsapp" class="alt">
+  <div class="wrap">
+    <h2>WhatsApp-templates</h2>
+    <p class="sub">Via de WhatsApp Business Platform (API). Berichten buiten het 24-uursvenster moeten als template door Meta zijn goedgekeurd. Variabelen tussen <code>{{ }}</code>.</p>
+    <div class="wa-split">
+      <div class="phone" aria-label="Voorbeeld WhatsApp-gesprek">
+        <div class="ph-top"><img src="assets/icon-192.png" alt="" width="34" height="34"><div><b>Adviseurdirect.nl</b><small>zakelijk account</small></div></div>
+        <div class="ph-body">
+          <div class="day">Vandaag</div>
+          <div class="msg in">Goedemiddag mevrouw De Vries, uw adviseur Jan Jansen van Voorbeeld Advies heeft uw gegevens op uw verzoek aan ons doorgestuurd. Wij regelen de verzekeringen die u samen heeft gekozen.<br><br>Mogen wij u via WhatsApp op de hoogte houden?<span class="tm">14:06</span></div>
+          <div class="qr"><span>Ja, graag</span><span>Liever per e-mail</span></div>
+          <div class="msg out">Ja, graag<span class="tm">14:09 ✓✓</span></div>
+          <div class="msg in">Dank u wel! Uw referentie is <b>AD-2026-RGV798</b>. Morgen ontvangt u ons voorstel, precies volgens uw advies.<span class="tm">14:09</span></div>
+          <div class="day">Morgen</div>
+          <div class="msg in">Uw voorstel staat klaar 📄 Overlijdensrisico, arbeidsongeschiktheid en opstal — conform het advies van Jan Jansen. Bekijk en accepteer het in uw beveiligde omgeving.<span class="tm">10:02</span></div>
+          <div class="qr"><span>Bekijk voorstel</span><span>Ik heb een vraag</span></div>
+        </div>
+      </div>
+      <div class="tpl-list" id="tpls"></div>
+    </div>
+    <div class="grid3" style="margin-top:28px">
+      <div class="card"><h3>Opt-in</h3><p>Route A: vinkje "WhatsApp-updates" in het uploadformulier. Route B: toestemming voor WhatsApp moet expliciet onderdeel zijn van de toestemming die de adviseur in Blinqx vastlegt. Zonder opt-in: alleen e-mail.</p></div>
+      <div class="card"><h3>Huisregels</h3><p>Geen medische of financiële details in WhatsApp; alleen status + link naar beveiligde omgeving. Altijd "STOP" om af te melden. Reactie binnen kantooruren ≤ 2 uur.</p></div>
+      <div class="card"><h3>Overdracht</h3><p>Vragen over de inhoud van het advies → altijd terugverwijzen naar de eigen adviseur, met standaardantwoord <code>WA-10</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="facebook">
+  <div class="wrap">
+    <h2>Facebook — consumenten</h2>
+    <p class="sub">Doel: bekendheid en uitleg "uw advies, wij regelen de rest". Verwijs altijd naar de uploadpagina. Organisch 2× per week, campagnes rond piekmomenten (overdracht woning, jaarwisseling).</p>
+    <div class="posts">
+      <figure class="post"><div class="post-h"><img src="assets/icon-192.png" alt="" width="36" height="36"><div><b>Adviseurdirect.nl</b><small>Week 1 · dinsdag</small></div></div>
+        <p>Uw hypotheekadvies is rond. 🏡 Maar zijn de verzekeringen uit dat advies ook al geregeld? Upload uw adviesrapport en wij sluiten af wat u samen met uw adviseur heeft gekozen. Zonder alles opnieuw uit te leggen.<br>👉 adviseurdirect.nl</p>
+        <img src="assets/social/fb-post-1.png" alt="Post: Uw advies is klaar. Wij regelen de rest."></figure>
+      <figure class="post"><div class="post-h"><img src="assets/icon-192.png" alt="" width="36" height="36"><div><b>Adviseurdirect.nl</b><small>Week 1 · donderdag</small></div></div>
+        <p>Arbeidsongeschiktheid, werkloosheid, overlijden en uw woning. In uw adviesrapport staat per risico wat u wilt verzekeren. Wij zorgen dat het ook echt gebeurt. ✅</p>
+        <img src="assets/social/fb-post-2.png" alt="Post: Wat staat er in uw advies?"></figure>
+      <figure class="post"><div class="post-h"><img src="assets/icon-192.png" alt="" width="36" height="36"><div><b>Adviseurdirect.nl</b><small>Week 2 · dinsdag</small></div></div>
+        <p>Goed om te weten: wij geven geen nieuw advies. Uw adviseur blijft uw adviseur. Wij regelen de uitvoering: aanvraag, polis en wijzigingen. Vragen over het advies zelf? Dan verwijzen wij u terug. 🤝</p>
+        <img src="assets/social/fb-post-3.png" alt="Post: Wij nemen uw advies níet over."></figure>
+    </div>
+    <h3 class="h3">Vervolgonderwerpen (week 2–6)</h3>
+    <div class="tags">
+      <span class="tag">"Later regelen" = vaak nooit</span><span class="tag">Wat is een opstalverzekering?</span><span class="tag">Klantverhaal (met toestemming)</span><span class="tag">Zo werkt uploaden in 5 stappen (video)</span><span class="tag">Ook uw inboedel &amp; aansprakelijkheid op één plek</span><span class="tag">FAQ: kost het extra?</span><span class="tag">Jaarlijkse check: klopt uw dekking nog?</span>
+    </div>
+  </div>
+</section>
+
+<section id="linkedin" class="alt">
+  <div class="wrap">
+    <h2>LinkedIn — adviseurs</h2>
+    <p class="sub">Doel: adviseurs laten aansluiten en de Blinqx-knop laten gebruiken. Bedrijfspagina 2× per week, aangevuld met persoonlijke posts van het team (hoger bereik). CTA: adviseurdirect.nl/adviseurs.html.</p>
+    <div class="posts">
+      <figure class="post"><div class="post-h"><img src="assets/icon-192.png" alt="" width="36" height="36"><div><b>Adviseurdirect.nl</b><small>Week 1 · maandag</small></div></div>
+        <p>U adviseert. Wij voeren uit.<br><br>Hoeveel van uw adviezen over arbeidsongeschiktheid en overlijdensrisico worden écht uitgevoerd? Adviseurdirect.nl regelt aanvraag, polis en klantcommunicatie — precies volgens uw advies. Uw klantrelatie blijft van u.<br><br>#financieeladvies #hypotheekadvies #verzekeringen</p>
+        <img src="assets/social/li-post-1.png" alt="Post: U adviseert. Wij voeren uit."></figure>
+      <figure class="post"><div class="post-h"><img src="assets/icon-192.png" alt="" width="36" height="36"><div><b>Adviseurdirect.nl</b><small>Week 1 · woensdag</small></div></div>
+        <p>Werkt u met Blinqx? Dan staat het Adviseurdirect-adviesformulier al automatisch voor elke klant klaar. Eén klik op "Verstuur naar Adviseurdirect.nl" en wij starten de klantcommunicatie. U ontvangt statusupdates per dossier.<br><br>#Blinqx #adviespraktijk</p>
+        <img src="assets/social/li-post-2.png" alt="Post: Eén klik. Geregeld."></figure>
+      <figure class="post"><div class="post-h"><img src="assets/icon-192.png" alt="" width="36" height="36"><div><b>Adviseurdirect.nl</b><small>Week 2 · maandag</small></div></div>
+        <p>Advies dat écht wordt uitgevoerd. Wijkt uw klant toch af van uw advies? Dan leggen wij dat vast en melden het aan u terug. Zo blijft uw dossier compleet.<br><br>#zorgplicht #financieeladvies</p>
+        <img src="assets/social/li-post-3.png" alt="Post: Advies dat écht wordt uitgevoerd."></figure>
+    </div>
+    <h3 class="h3">Vervolgonderwerpen (week 2–6)</h3>
+    <div class="tags">
+      <span class="tag">Rolverdeling adviseur ↔ Adviseurdirect.nl</span><span class="tag">Demo Blinqx-knop (video, 60 sec)</span><span class="tag">Welke gegevens gaan mee? (dataminimalisatie)</span><span class="tag">Kantoor aan het woord (met toestemming)</span><span class="tag">Webinar voor kantoorhouders</span><span class="tag">Afwijken van advies: zo leggen wij het vast</span>
+    </div>
+  </div>
+</section>
+
+<section id="merk">
+  <div class="wrap">
+    <h2>Merkbestanden</h2>
+    <p class="sub">Logo-beeldmerk: de "A" van Adviseur met een oranje pijl — van advies naar uitvoering. Kleuren: navy <code>#004365</code>, oranje <code>#FF5000</code>, perzik <code>#FBEDE6</code>.</p>
+    <div class="assets">
+      <a class="asset" href="assets/logo-blauw.svg" download><div class="pv"><img src="assets/logo-blauw.svg" alt=""></div><b>Logo (blauw)</b><small>SVG</small></a>
+      <a class="asset" href="assets/logo-wit.svg" download><div class="pv dark"><img src="assets/logo-wit.svg" alt=""></div><b>Logo (wit)</b><small>SVG, op donkere achtergrond</small></a>
+      <a class="asset" href="assets/favicon.svg" download><div class="pv"><img src="assets/favicon.svg" alt="" style="height:90px"></div><b>Beeldmerk / favicon</b><small>SVG · ook als favicon.ico en PNG 16–512 in /assets</small></a>
+      <a class="asset" href="assets/social/profielfoto.png" download><div class="pv"><img src="assets/social/profielfoto.png" alt="" style="height:110px;border-radius:50%"></div><b>Profielfoto</b><small>800×800 · WhatsApp, Facebook, LinkedIn</small></a>
+      <a class="asset wide" href="assets/social/facebook-cover.png" download><div class="pv img"><img src="assets/social/facebook-cover.png" alt=""></div><b>Facebook-omslag</b><small>1640×624</small></a>
+      <a class="asset wide" href="assets/social/linkedin-banner.png" download><div class="pv img"><img src="assets/social/linkedin-banner.png" alt=""></div><b>LinkedIn-banner</b><small>1584×396 (linksonder ruimte voor profielfoto)</small></a>
+      <a class="asset wide" href="assets/og-image.png" download><div class="pv img"><img src="assets/og-image.png" alt=""></div><b>Deelafbeelding (Open Graph)</b><small>1200×630 · gebruikt bij delen van de site</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="compliance" class="alt">
+  <div class="wrap">
+    <h2>⚠️ Compliance-aandachtspunten</h2>
+    <div class="grid3">
+      <div class="card"><h3>AFM — reclame</h3><p>Informatie moet correct, duidelijk en niet misleidend zijn (Wft 4:19). Claims als "automatisch ingevuld", "binnen 2 werkdagen" en "precies volgens uw advies" moeten aantoonbaar waar zijn. Geen premies noemen zonder voorwaarden; anders "op aanvraag".</p></div>
+      <div class="card"><h3>WhatsApp &amp; AVG</h3><p>Aparte, aantoonbare opt-in voor WhatsApp (en apart voor marketing, <code>WA-08</code>). Meta is verwerker/doorgifte buiten de EU: opnemen in privacyverklaring en DPIA. Geen gezondheids- of financiële details in berichten.</p></div>
+      <div class="card"><h3>Adviesgrens</h3><p>Social posts en WhatsApp-antwoorden mogen geen persoonlijk advies bevatten. Vragen over de inhoud van het advies → terug naar de adviseur. Klantverhalen alleen met schriftelijke toestemming.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="legal" style="border:0;margin:0;padding:0">Adviseurdirect.nl — intern werkdocument merk &amp; communicatie · <a href="index.html">naar de website</a></div>
+  </div>
+</footer>
+<script>
+const T=[
+ ['WA-01','Welkom via adviseur','Utility','Route B, direct na ontvangst','Goedemiddag {{1}}, uw adviseur {{2}} van {{3}} heeft uw gegevens op uw verzoek aan ons doorgestuurd. Wij regelen de verzekeringen die u samen heeft gekozen. Mogen wij u via WhatsApp op de hoogte houden?','Ja, graag | Liever per e-mail'],
+ ['WA-02','Upload ontvangen','Utility','Route A, na upload','Bedankt {{1}}, wij hebben uw adviesrapport ontvangen. Uw referentie is {{2}}. Binnen 2 werkdagen ontvangt u ons voorstel, volgens het advies van uw adviseur.',''],
+ ['WA-03','Voorstel klaar','Utility','T+1 werkdag','Uw voorstel staat klaar 📄 {{1}} — conform het advies van {{2}}. Bekijk en accepteer het in uw beveiligde omgeving: {{3}}','Bekijk voorstel | Ik heb een vraag'],
+ ['WA-04','Herinnering voorstel','Utility','T+4 werkdagen, voorstel open','Een korte herinnering: uw voorstel ({{1}}) staat nog voor u klaar. Wilt u het nog even bekijken? Vragen over het advies zelf bespreekt u het best met {{2}}.','Bekijk voorstel | Bel mij'],
+ ['WA-05','Aanvraag ingediend','Utility','Na akkoord','Uw aanvraag voor {{1}} is ingediend bij {{2}}. Wij houden u op de hoogte. Is er extra informatie nodig, dan vraagt de verzekeraar dit via een beveiligde omgeving.',''],
+ ['WA-06','Polis ontvangen','Utility','Na acceptatie','Goed nieuws: uw {{1}} is geregeld ✅ De polis is per e-mail naar u verstuurd. Uw adviseur {{2}} is op de hoogte gebracht.',''],
+ ['WA-07','Afwijking vastgelegd','Utility','Klant wijkt af van advies','U heeft aangegeven {{1}} (nog) niet te willen verzekeren, terwijl uw adviseur dit wel adviseerde. Wij hebben dit vastgelegd. Wij raden u aan dit met {{2}} te bespreken.','Klopt | Toch verzekeren'],
+ ['WA-08','Overige schadeverzekeringen','Marketing','T+30 dagen, alleen met marketing-opt-in','Hallo {{1}}, uw verzekeringen uit het advies zijn geregeld. Wilt u ook uw inboedel, aansprakelijkheid of andere verzekeringen op één plek? Wij maken graag een vrijblijvend voorstel.','Ja, graag | Nee, bedankt'],
+ ['WA-09','Jaarlijkse check','Utility','Jaarlijks','Hallo {{1}}, het is een jaar geleden dat wij uw verzekeringen regelden. Is uw situatie veranderd (werk, gezin, verbouwing)? Bespreek dit dan met uw adviseur {{2}}; wij passen de dekking daarna aan.','Niets veranderd | Wel veranderd'],
+ ['WA-10','Vraag over advies (sessiebericht)','Service','Binnen 24-uursvenster','Goede vraag! Over de inhoud van het advies geven wij zelf geen advies; daarvoor is uw adviseur {{1}} het aanspreekpunt. Zullen wij uw vraag aan hem/haar doorgeven?','Ja, doorgeven | Nee'],
+];
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+document.getElementById('tpls').innerHTML=T.map(([id,n,cat,trig,txt,btn])=>`<details class="tpl"${id==='WA-01'?' open':''}><summary><code>${id}</code><b>${n}</b><span class="cat ${cat.toLowerCase()}">${cat}</span></summary>
+ <div class="tpl-b"><p class="trig"><b>Trigger:</b> ${trig}</p><div class="bubble">${esc(txt).replace(/\{\{(\d)\}\}/g,'<span class="var">{{$1}}</span>')}</div>${btn?`<div class="qr">${btn.split(' | ').map(b=>`<span>${b}</span>`).join('')}</div>`:''}</div></details>`).join('');
+</script>
+</body>
+</html>
