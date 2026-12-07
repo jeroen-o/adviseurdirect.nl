@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maatwerk — AdviseurDirect.nl</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#004365">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adviseurdirect.nl">
+<meta property="og:title" content="Maatwerk — AdviseurDirect.nl">
+<meta property="og:description" content="Eigen domein, eigen URL, eigen design en eigen omgeving: AdviseurDirect.nl onder uw eigen naam.">
+<meta property="og:url" content="https://adviseurdirect.nl/maatwerk.html">
+<meta property="og:image" content="https://adviseurdirect.nl/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Eigen domein, eigen URL, eigen design en eigen omgeving: AdviseurDirect.nl onder uw eigen naam.">
+<style>
+:root{
+  --navy:#004365;--navy-2:#0a5a82;--teal:#ff5000;--teal-d:#e04600;--teal-l:#fbede6;--amber:#ff5000;
+  --mint:#eef5f1;--warm:#fbf6f2;
+  --ink:#004365;--muted:#4f6f82;--line:#d9e4ea;--bg:#fff;--card:#fff;--err:#c0262d;--ok:#0f7b4b;
+  --r:24px;--shadow:none;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-weight:400;color:var(--ink);background:var(--bg);line-height:1.6;font-size:18px}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.3px}
+a{color:var(--navy-2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 0 var(--line)}
+.audience{background:var(--warm);font-size:14px}
+.audience .wrap{display:flex;gap:4px;height:44px;align-items:stretch}
+.audience a{display:flex;align-items:center;padding:0 22px;text-decoration:none;color:var(--muted)}
+.audience a.on{color:var(--navy);font-weight:700;border-bottom:2px solid var(--navy)}
+header.top .bar{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);text-decoration:none;font-size:20px;letter-spacing:-.3px}
+.logo svg{flex:none}
+.logo span{color:var(--teal)}
+nav.main{display:flex;align-items:center}
+nav.main a{margin-left:24px;text-decoration:none;color:var(--ink);font-size:16px;white-space:nowrap}
+nav.main a:hover{color:var(--teal)}
+nav.main a.btn{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--teal);color:#fff;border:2px solid var(--teal);border-radius:9999px;padding:8px 8px 8px 24px;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;transition:background .15s;font-family:inherit}
+.btn:after{content:"";width:38px;height:38px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23004365' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;flex:none}
+.btn:hover{background:var(--teal-d);border-color:var(--teal-d)}
+.btn.ghost{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn.ghost:after{background-color:var(--teal-l)}
+.btn.ghost:hover{background:var(--teal-l)}
+.btn.plain{padding:12px 24px}.btn.plain:after{display:none}
+.btn.light{background:var(--teal);color:#fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.promo{background:var(--mint);border-radius:999px;margin:28px auto 0;display:flex;gap:22px;align-items:center;padding:16px 30px;font-size:16px}
+.promo b{white-space:nowrap}
+.promo a{color:var(--teal);font-weight:700;margin-left:auto;white-space:nowrap}
+.hero{background:#fff;color:var(--navy);padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:48px;line-height:1.1;margin:0 0 18px;letter-spacing:-.8px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p.lead{font-size:19px;margin:0 0 28px;max-width:560px}
+.hero-visual{position:relative;background:var(--navy);border-radius:32px;padding:56px 40px 56px 90px;clip-path:ellipse(120% 100% at 100% 50%)}
+.hero-visual:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--teal);opacity:.9}
+.hero-visual:after{content:"";position:absolute;left:30%;bottom:-90px;width:260px;height:260px;border-radius:50%;background:var(--navy-2)}
+.hero-visual .hero-card{position:relative;z-index:1}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .note{font-size:15px;color:var(--muted);margin-top:18px}
+.hero-card{background:#fff;color:var(--ink);border-radius:24px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.hero-card h3{margin:0 0 4px;font-size:16px;color:var(--muted);font-weight:600}
+.hero-card .doc{display:flex;align-items:center;gap:12px;padding:12px;border:1px dashed var(--line);border-radius:10px;margin:12px 0 16px;font-size:15px}
+.risk-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.risk-row:last-child{border:0}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--teal-l);color:var(--teal)}
+.pill.warn{background:#fff3e0;color:#9a5b00}
+section{padding:72px 0}
+section.alt{background:var(--warm)}
+h2{font-size:40px;line-height:1.15;margin:0 0 14px;color:var(--navy);letter-spacing:-.6px}
+.sub{color:var(--muted);font-size:18px;max-width:720px;margin:0 0 40px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--card);border:0;border-radius:var(--r);padding:30px;box-shadow:var(--shadow)}
+section:not(.alt) .card{background:var(--teal-l)}
+.card h3{margin:14px 0 8px;font-size:22px;color:var(--navy)}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.step-n{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
+.ico{width:48px;height:48px;border-radius:50%;background:var(--teal-l);display:grid;place-items:center;color:var(--teal)}
+.alt .ico{background:#fff}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.check{list-style:none;padding:0;margin:0}
+.check li{padding:8px 0 8px 32px;position:relative}
+.check li:before{content:"";position:absolute;left:0;top:12px;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%23ff5000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.check.no li:before{border-radius:50%;background:#fdecea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' fill='none' stroke='%23b42318' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.callout{background:var(--mint);border-radius:24px;padding:20px 26px;font-size:16px}
+.callout.amber{background:var(--teal-l)}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{background:var(--teal-l);border-radius:32px;padding:12px 20px;font-size:16px}
+
+/* Upload-wizard */
+#upload{background:#fff}
+.wizard{background:#fff;border:2px solid var(--teal-l);border-radius:32px;overflow:hidden}
+.wz-head{display:flex;border-bottom:1px solid var(--line);background:var(--warm);overflow-x:auto}
+.wz-tab{flex:1;min-width:130px;padding:16px 12px;text-align:center;font-size:14px;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+.wz-tab b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;margin-right:6px}
+.wz-tab.active{color:var(--navy);border-color:var(--teal)}
+.wz-tab.active b,.wz-tab.done b{background:var(--teal);color:#fff}
+.wz-body{padding:32px}
+.wz-step{display:none}
+.wz-step.active{display:block}
+.wz-step h3{margin:0 0 6px;color:var(--navy);font-size:22px}
+.wz-step .hint{color:var(--muted);margin:0 0 24px;font-size:15.5px}
+.fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 18px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.c2{grid-column:span 2}.f.c3{grid-column:span 3}.f.c4{grid-column:span 4}.f.c6{grid-column:span 6}.f.c1{grid-column:span 1}
+label.l{font-size:14px;font-weight:600;color:var(--ink)}
+label.l small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,67,101,.15)}
+.invalid{border-color:var(--err)!important}
+.err{color:var(--err);font-size:13px;min-height:0}
+.euro{position:relative}
+.euro:before{content:"€";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px}
+.euro input{padding-left:30px;text-align:right}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;font-size:15px;background:#fff}
+.choice input{accent-color:var(--teal)}
+.choice label:has(input:checked){border-color:var(--teal);background:var(--teal-l)}
+.drop{border:2px dashed #b7c6d3;border-radius:24px;padding:36px 20px;text-align:center;background:var(--warm);cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--teal);background:var(--teal-l)}
+.drop strong{color:var(--navy)}
+.files{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.file{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px}
+.file button{background:none;border:0;color:var(--err);cursor:pointer;font-size:14px}
+.risk{border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:16px;background:#fff}
+.risk-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.risk-h h4{margin:0;font-size:18px;color:var(--navy)}
+.risk-h p{margin:0;font-size:14px;color:var(--muted)}
+.risk .extra{display:none;margin-top:14px}
+.risk.want .extra{display:grid}
+.ins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ins{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;background:#fff}
+.ins:has(input:checked){border-color:var(--teal);background:var(--teal-l)}
+.ins input{margin-top:4px;accent-color:var(--teal);width:18px;height:18px}
+.ins b{display:block;font-size:15.5px;color:var(--navy)}
+.ins span{font-size:13.5px;color:var(--muted)}
+.wz-foot{display:flex;justify-content:space-between;align-items:center;padding:20px 32px;border-top:1px solid var(--line);background:var(--warm)}
+.summary{border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:20px}
+.summary h5{margin:0;padding:10px 16px;background:#f1f5f8;font-size:14px;color:var(--navy);text-transform:uppercase;letter-spacing:.5px}
+.summary dl{margin:0;padding:8px 16px;display:grid;grid-template-columns:220px 1fr;gap:6px 16px;font-size:15px}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0}
+.consent{display:flex;gap:12px;align-items:flex-start;padding:12px 0;font-size:15px}
+.consent input{margin-top:5px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.done-box{text-align:center;padding:30px 10px}
+.done-box .big{width:72px;height:72px;border-radius:50%;background:var(--teal-l);display:grid;place-items:center;margin:0 auto 18px}
+.ref{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f1f5f8;padding:6px 12px;border-radius:8px;font-size:18px;letter-spacing:1px}
+.demo-banner{background:#fbede6;border:1px solid #f6d49a;color:#7a4a00;padding:10px 16px;border-radius:10px;font-size:14px;margin-bottom:20px}
+details.faq{background:#fff;border:0;border-radius:20px;padding:0 20px;margin-bottom:12px}
+details.faq summary{cursor:pointer;padding:18px 0;font-weight:600;color:var(--navy);list-style:none;display:flex;justify-content:space-between}
+details.faq summary:after{content:"+";font-size:22px;color:var(--teal);line-height:1}
+details.faq[open] summary:after{content:"–"}
+details.faq p{margin:0 0 18px;color:var(--muted)}
+footer{background:var(--navy);color:#cfe0ea;border-radius:40px 40px 0 0;padding:48px 0 30px;font-size:14.5px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer a{color:#fff;text-decoration:none}
+footer h4{color:#fff;margin:0 0 10px}
+footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:18px;font-size:13px;opacity:.85}
+@media(max-width:900px){
+  .hero .wrap,.split{grid-template-columns:1fr}
+  .grid3,.grid4,.ins-grid{grid-template-columns:1fr 1fr}
+  nav.main a:not(.btn){display:none}
+  .hero h1{font-size:36px}
+  .split>*,.hero .wrap>*,.grid3>*,.grid4>*{min-width:0}
+  .summary dl{grid-template-columns:1fr}
+  .hero-visual{clip-path:none;padding:40px 24px}
+  .promo{border-radius:24px;flex-wrap:wrap;gap:6px 16px}
+  .audience a{padding:0 12px}
+  footer .cols{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .wrap{padding:0 16px}
+  .logo{font-size:17px;gap:8px}.logo svg{width:28px;height:28px}
+  nav.main a.btn{margin-left:8px;padding:8px 14px;font-size:14px}
+  .grid3,.grid4,.ins-grid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .f.c1,.f.c2,.f.c3,.f.c4,.f.c6{grid-column:span 1}
+  .wz-body{padding:22px 16px}.wz-foot{padding:16px}
+  .summary dl{grid-template-columns:1fr}
+  section{padding:52px 0}
+  h2{font-size:30px}
+  .btn{font-size:16px}
+}
+pre.code{background:#00324c;color:#e6f0f5;border-radius:20px;padding:22px;font-size:13px;line-height:1.5;overflow-x:auto;margin:0 0 10px}
+.logo img{display:block;height:40px;width:auto}
+@media(max-width:600px){.logo img{height:32px}}
+.hero{overflow:hidden}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}section:not(.alt) .grid2 .card{background:var(--teal-l)}.grid2 .card .check li{font-size:16px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.pv-grid{display:grid;grid-template-columns:320px 1fr;gap:32px;align-items:start}
+.pv-form{display:flex;flex-direction:column;gap:16px;background:var(--warm);border-radius:24px;padding:24px}
+.colors{display:flex;gap:10px;flex-wrap:wrap}
+.colors button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
+.colors button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--navy)}
+.browser{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.12);background:#fff}
+.br-bar{background:#eef1f4;padding:10px 14px;display:flex;align-items:center;gap:6px}
+.br-bar>span{width:11px;height:11px;border-radius:50%;background:#d0d6dc}
+.br-url{margin-left:12px;background:#fff;border-radius:99px;padding:5px 14px;font-size:13.5px;color:#444;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br-page{--p:#004365;--a:#ff5000;color:var(--p)}
+.br-head{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid #eee}
+.br-head b{font-size:19px;color:var(--p)}
+.br-btn{display:inline-block;background:var(--a);color:#fff;border-radius:99px;padding:8px 16px;font-weight:700;font-size:14px}
+.br-hero{padding:34px 22px 30px;background:linear-gradient(135deg,#fff 55%,color-mix(in srgb,var(--a) 12%,#fff))}
+.br-h1{font-size:30px;font-weight:800;line-height:1.1;margin-bottom:12px}.br-h1 .acc{color:var(--a)}
+.br-hero p{margin:0 0 18px;color:#555;font-size:15.5px;max-width:440px}
+.br-foot{padding:10px 22px;font-size:12px;color:#777;border-top:1px solid #eee}
+.steps-s{padding-left:22px}.steps-s li{margin-bottom:8px}
+@media(max-width:900px){.pv-grid{grid-template-columns:1fr}}
+.audience .wrap{overflow-x:auto;scrollbar-width:none}.audience .wrap::-webkit-scrollbar{display:none}.audience a{white-space:nowrap}
+.hero{overflow:hidden}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="audience"><div class="wrap"><a href="index.html">Particulier</a><a href="adviseurs.html">Adviseur</a><a href="geldverstrekkers.html">Geldverstrekker</a><a href="pensioenuitvoerders.html">Pensioenuitvoerder</a><a href="maatwerk.html" class="on">Maatwerk</a></div></div>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="AdviseurDirect.nl"><img src="assets/logo-blauw.svg" alt="AdviseurDirect.nl" height="40"></a>
+    <nav class="main">
+      <a href="#preview">Preview</a>
+      <a href="kader.html">Kader</a>
+      <a href="#contact" class="btn plain">Maatwerk aanvragen</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Uw merk.<br><em>Onze uitvoering.</em></h1>
+      <p class="lead">Wilt u de dienstverlening van AdviseurDirect.nl aanbieden onder uw eigen naam? Met Maatwerk krijgt u een eigen domein, een eigen URL, een eigen design en een eigen omgeving. Wij regelen op de achtergrond het afsluiten en de nazorg.</p>
+      <div class="ctas">
+        <a href="#contact" class="btn">Maatwerk aanvragen</a>
+        <a href="#preview" class="btn ghost">Probeer de preview</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true"><div class="hero-card">
+      <h3>Uw omgeving</h3>
+      <div class="risk-row"><span>Eigen domein</span><span class="pill">verzekeren.uwkantoor.nl</span></div>
+      <div class="risk-row"><span>Eigen design</span><span class="pill">Uw huisstijl</span></div>
+      <div class="risk-row"><span>Eigen omgeving</span><span class="pill">Dashboard</span></div>
+      <div class="risk-row"><span>Uitvoering</span><span class="pill warn">AdviseurDirect.nl</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Vier bouwstenen</h2>
+    <p class="sub">Voor adviseurs, adviesketens, geldverstrekkers en pensioenuitvoerders. Kies wat u nodig heeft.</p>
+    <div class="grid4">
+      <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg></div><h3>Eigen domein</h3><p>Uw klanten komen op een adres van uw organisatie, bijvoorbeeld <b>verzekeren.uwkantoor.nl</b>. Met SSL-certificaat; wij helpen bij de DNS-instelling.</p></div>
+      <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg></div><h3>Eigen URL</h3><p>Geen eigen domein? Dan een eigen adres bij ons, zoals <b>adviseurdirect.nl/uwkantoor</b>. Elke klant die via die link komt, wordt automatisch aan u gekoppeld.</p></div>
+      <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 000 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0022 9.8C22 5.5 17.5 2 12 2z"/></svg></div><h3>Eigen design</h3><p>Uw logo, kleuren en lettertype. Ook in de e-mails, WhatsApp-berichten en documenten die uw klant van ons ontvangt.</p></div>
+      <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div><h3>Eigen omgeving</h3><p>Een beveiligde omgeving met dashboard: welke klanten zijn doorgestuurd, wat is afgesloten, waar wijkt de klant af van het advies. Met gebruikers en rechten per medewerker.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="preview">
+  <div class="wrap">
+    <h2>Zo ziet het er voor uw klant uit</h2>
+    <p class="sub">Vul uw naam, domein en kleur in en zie direct een voorbeeld. Er wordt niets opgeslagen of verzonden.</p>
+    <div class="pv-grid">
+      <div class="pv-form">
+        <div class="f"><label class="l" for="pvNaam">Naam organisatie</label><input type="text" id="pvNaam" value="Voorbeeld Advies" maxlength="40"></div>
+        <div class="f"><label class="l" for="pvDomein">Domein</label><input type="text" id="pvDomein" value="verzekeren.voorbeeldadvies.nl" maxlength="60"></div>
+        <div class="f"><label class="l" for="pvKleur">Hoofdkleur</label><div class="colors" id="pvKleuren"></div></div>
+        <div class="f"><label class="l" for="pvAccent">Accentkleur</label><div class="colors" id="pvAccenten"></div></div>
+      </div>
+      <div class="browser" aria-label="Voorbeeld van uw eigen omgeving">
+        <div class="br-bar"><span></span><span></span><span></span><div class="br-url">🔒 <b id="pvUrl">verzekeren.voorbeeldadvies.nl</b></div></div>
+        <div class="br-page" id="pvPage">
+          <div class="br-head"><b id="pvLogo">Voorbeeld Advies</b><span class="br-btn">Advies uploaden</span></div>
+          <div class="br-hero"><div class="br-h1">Uw advies is klaar.<br><span class="acc">Wij regelen de rest.</span></div>
+            <p>Upload het adviesrapport van <span id="pvNaam2">Voorbeeld Advies</span> en sluit de verzekeringen af die u samen heeft gekozen.</p>
+            <span class="br-btn">Start direct →</span></div>
+          <div class="br-foot">Uitvoering: AdviseurDirect.nl · AFM-vergunning [in te vullen]</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap split">
+    <div>
+      <h2>Wat blijft hetzelfde</h2>
+      <ul class="check">
+        <li>Het advies blijft bij de adviseur; wij geven geen advies en rekenen geen advieskosten</li>
+        <li>Zonder adviesrapport sluit de klant niets af</li>
+        <li>Wij blijven de bemiddelaar, met onze eigen AFM-vergunning en verantwoordelijkheid</li>
+        <li>De klant ziet altijd wie de uitvoering doet: "Uitvoering: AdviseurDirect.nl"</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--navy);margin-top:6px;font-size:24px">Zo starten we</h3>
+      <ol class="steps-s">
+        <li><b>Kennismaking:</b> uw wensen, doelgroep en volumes</li>
+        <li><b>Inrichting:</b> domein of URL, huisstijl, gebruikers</li>
+        <li><b>Test:</b> u loopt de klantreis zelf door</li>
+        <li><b>Live:</b> u stuurt klanten door, wij voeren uit</li>
+      </ol>
+      <p style="color:var(--muted);font-size:15px">Kosten en doorlooptijd: <b>op aanvraag</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap" style="max-width:820px">
+    <h2>Maatwerk aanvragen</h2>
+    <p class="sub">Laat uw gegevens achter; wij nemen contact op om de mogelijkheden voor uw eigen omgeving te bespreken. Voorwaarden: op aanvraag.</p>
+    <form id="cForm" class="wizard" novalidate><div class="wz-body">
+      <div id="demoBanner" class="demo-banner" hidden>Demomodus: er is nog geen verwerkingsadres ingesteld. Er wordt niets verzonden.</div>
+      <div class="fgrid">
+        <div class="f c3"><label class="l" for="org">Organisatie</label><input type="text" id="org" name="organisatie" required></div>
+        <div class="f c3"><label class="l" for="cp">Contactpersoon</label><input type="text" id="cp" name="contactpersoon" required></div>
+        <div class="f c3"><label class="l" for="ce">E-mailadres</label><input type="email" id="ce" name="email" required></div>
+        <div class="f c3"><label class="l" for="ct">Telefoon</label><input type="tel" id="ct" name="telefoon" required></div>
+        <div class="f c6"><label class="l">Interesse in</label><div class="choice"><label><input type="checkbox" name="bouwsteen" value="domein"> Eigen domein</label><label><input type="checkbox" name="bouwsteen" value="url"> Eigen URL</label><label><input type="checkbox" name="bouwsteen" value="design"> Eigen design</label><label><input type="checkbox" name="bouwsteen" value="omgeving"> Eigen omgeving</label></div></div>
+        <div class="f c6"><label class="l" for="cm">Toelichting <small>(optioneel)</small></label><textarea id="cm" name="toelichting" rows="3"></textarea></div>
+      </div>
+      <p class="err" id="cErr"></p>
+      <div id="cOk" class="callout" hidden><b>Bedankt!</b> Wij nemen binnen 2 werkdagen contact met u op.</div>
+      <div style="margin-top:18px"><button type="submit" class="btn">Verstuur</button></div>
+    </div></form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Adviseurdirect.nl</h4><p>Uitvoering van financieel advies. Wij sluiten aan op het advies van de adviseur en regelen de verzekeringen die de klant kiest.</p></div>
+      <div><h4>Navigatie</h4><a href="geldverstrekkers.html">Voor geldverstrekkers</a><br><a href="pensioenuitvoerders.html">Voor pensioenuitvoerders</a><br><a href="maatwerk.html">Maatwerk</a><br><a href="index.html">Voor consumenten</a><br><a href="index.html#upload">Advies uploaden</a><br><a href="#blinqx">Blinqx-koppeling</a></div>
+      <div><h4>Juridisch</h4><a href="kader.html">Kader</a><br><a href="index.html#privacy">Privacyverklaring</a><br><a href="dienstverleningsdocument.html">Dienstverleningsdocument</a></div>
+    </div>
+    <div class="legal">Adviseurdirect.nl — AFM-vergunningnummer: <i>[in te vullen]</i> · KvK: <i>[in te vullen]</i> · Kifid-aansluitnummer: <i>[in te vullen]</i></div>
+  </div>
+</footer>
+<script>
+const CONFIG={ENDPOINT:""};
+const f=document.getElementById('cForm');
+if(!CONFIG.ENDPOINT) document.getElementById('demoBanner').hidden=false;
+f.addEventListener('submit',async e=>{e.preventDefault();let ok=true;
+ f.querySelectorAll('[required]').forEach(el=>{const v=el.value.trim();const bad=!v||(el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));el.classList.toggle('invalid',bad);if(bad)ok=false;});
+ const err=document.getElementById('cErr');err.textContent=ok?'':'Vul de gemarkeerde velden (correct) in.';if(!ok)return;
+ try{if(CONFIG.ENDPOINT){const r=await fetch(CONFIG.ENDPOINT,{method:'POST',body:new FormData(f)});if(!r.ok)throw 0;}
+  document.getElementById('cOk').hidden=false;f.querySelector('button[type=submit]').hidden=true;}catch(_){err.textContent='Verzenden is niet gelukt. Probeer het later opnieuw.';}});
+</script>
+<script>
+(function(){
+ const P=['#004365','#1d3a6e','#0f5c4d','#5a2a6e','#222222'],A=['#ff5000','#e3a008','#2e9e6a','#d6336c','#1d7fd1'];
+ const page=document.getElementById('pvPage');
+ function sw(id,list,varName){const el=document.getElementById(id);list.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.style.background=c;b.setAttribute('aria-label','Kleur '+c);b.setAttribute('aria-pressed',i===0);b.onclick=()=>{el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');page.style.setProperty(varName,c);};el.appendChild(b);});}
+ sw('pvKleuren',P,'--p');sw('pvAccenten',A,'--a');
+ const n=document.getElementById('pvNaam'),d=document.getElementById('pvDomein');
+ n.addEventListener('input',()=>{const v=n.value.trim()||'Uw organisatie';document.getElementById('pvLogo').textContent=v;document.getElementById('pvNaam2').textContent=v;});
+ d.addEventListener('input',()=>{document.getElementById('pvUrl').textContent=d.value.trim()||'uwdomein.nl';});
+})();
+</script>
+</body>
+</html>
