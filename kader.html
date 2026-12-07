@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kader — Adviseurdirect.nl</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#004365">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adviseurdirect.nl">
+<meta property="og:title" content="Kader — Adviseurdirect.nl">
+<meta property="og:description" content="Advies en uitvoering, helder verdeeld.">
+<meta property="og:url" content="https://adviseurdirect.nl/kader.html">
+<meta property="og:image" content="https://adviseurdirect.nl/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Het kader achter Adviseurdirect.nl: rolverdeling tussen adviseur en uitvoering, provisieregels en aansluiting op de AFM-leidraden.">
+<style>
+:root{
+  --navy:#004365;--navy-2:#0a5a82;--teal:#ff5000;--teal-d:#e04600;--teal-l:#fbede6;--amber:#ff5000;
+  --mint:#eef5f1;--warm:#fbf6f2;
+  --ink:#004365;--muted:#4f6f82;--line:#d9e4ea;--bg:#fff;--card:#fff;--err:#c0262d;--ok:#0f7b4b;
+  --r:24px;--shadow:none;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-weight:400;color:var(--ink);background:var(--bg);line-height:1.6;font-size:18px}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.3px}
+a{color:var(--navy-2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 0 var(--line)}
+.audience{background:var(--warm);font-size:14px}
+.audience .wrap{display:flex;gap:4px;height:44px;align-items:stretch}
+.audience a{display:flex;align-items:center;padding:0 22px;text-decoration:none;color:var(--muted)}
+.audience a.on{color:var(--navy);font-weight:700;border-bottom:2px solid var(--navy)}
+header.top .bar{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);text-decoration:none;font-size:20px;letter-spacing:-.3px}
+.logo svg{flex:none}
+.logo span{color:var(--teal)}
+nav.main{display:flex;align-items:center}
+nav.main a{margin-left:24px;text-decoration:none;color:var(--ink);font-size:16px;white-space:nowrap}
+nav.main a:hover{color:var(--teal)}
+nav.main a.btn{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--teal);color:#fff;border:2px solid var(--teal);border-radius:9999px;padding:8px 8px 8px 24px;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;transition:background .15s;font-family:inherit}
+.btn:after{content:"";width:38px;height:38px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23004365' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;flex:none}
+.btn:hover{background:var(--teal-d);border-color:var(--teal-d)}
+.btn.ghost{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn.ghost:after{background-color:var(--teal-l)}
+.btn.ghost:hover{background:var(--teal-l)}
+.btn.plain{padding:12px 24px}.btn.plain:after{display:none}
+.btn.light{background:var(--teal);color:#fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.promo{background:var(--mint);border-radius:999px;margin:28px auto 0;display:flex;gap:22px;align-items:center;padding:16px 30px;font-size:16px}
+.promo b{white-space:nowrap}
+.promo a{color:var(--teal);font-weight:700;margin-left:auto;white-space:nowrap}
+.hero{background:#fff;color:var(--navy);padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:48px;line-height:1.1;margin:0 0 18px;letter-spacing:-.8px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p.lead{font-size:19px;margin:0 0 28px;max-width:560px}
+.hero-visual{position:relative;background:var(--navy);border-radius:32px;padding:56px 40px 56px 90px;clip-path:ellipse(120% 100% at 100% 50%)}
+.hero-visual:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--teal);opacity:.9}
+.hero-visual:after{content:"";position:absolute;left:30%;bottom:-90px;width:260px;height:260px;border-radius:50%;background:var(--navy-2)}
+.hero-visual .hero-card{position:relative;z-index:1}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .note{font-size:15px;color:var(--muted);margin-top:18px}
+.hero-card{background:#fff;color:var(--ink);border-radius:24px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.hero-card h3{margin:0 0 4px;font-size:16px;color:var(--muted);font-weight:600}
+.hero-card .doc{display:flex;align-items:center;gap:12px;padding:12px;border:1px dashed var(--line);border-radius:10px;margin:12px 0 16px;font-size:15px}
+.risk-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.risk-row:last-child{border:0}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--teal-l);color:var(--teal)}
+.pill.warn{background:#fff3e0;color:#9a5b00}
+section{padding:72px 0}
+section.alt{background:var(--warm)}
+h2{font-size:40px;line-height:1.15;margin:0 0 14px;color:var(--navy);letter-spacing:-.6px}
+.sub{color:var(--muted);font-size:18px;max-width:720px;margin:0 0 40px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--card);border:0;border-radius:var(--r);padding:30px;box-shadow:var(--shadow)}
+section:not(.alt) .card{background:var(--teal-l)}
+.card h3{margin:14px 0 8px;font-size:22px;color:var(--navy)}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.step-n{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
+.ico{width:48px;height:48px;border-radius:50%;background:var(--teal-l);display:grid;place-items:center;color:var(--teal)}
+.alt .ico{background:#fff}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.check{list-style:none;padding:0;margin:0}
+.check li{padding:8px 0 8px 32px;position:relative}
+.check li:before{content:"";position:absolute;left:0;top:12px;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%23ff5000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.check.no li:before{border-radius:50%;background:#fdecea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' fill='none' stroke='%23b42318' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.callout{background:var(--mint);border-radius:24px;padding:20px 26px;font-size:16px}
+.callout.amber{background:var(--teal-l)}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{background:var(--teal-l);border-radius:32px;padding:12px 20px;font-size:16px}
+
+/* Upload-wizard */
+#upload{background:#fff}
+.wizard{background:#fff;border:2px solid var(--teal-l);border-radius:32px;overflow:hidden}
+.wz-head{display:flex;border-bottom:1px solid var(--line);background:var(--warm);overflow-x:auto}
+.wz-tab{flex:1;min-width:130px;padding:16px 12px;text-align:center;font-size:14px;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+.wz-tab b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;margin-right:6px}
+.wz-tab.active{color:var(--navy);border-color:var(--teal)}
+.wz-tab.active b,.wz-tab.done b{background:var(--teal);color:#fff}
+.wz-body{padding:32px}
+.wz-step{display:none}
+.wz-step.active{display:block}
+.wz-step h3{margin:0 0 6px;color:var(--navy);font-size:22px}
+.wz-step .hint{color:var(--muted);margin:0 0 24px;font-size:15.5px}
+.fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 18px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.c2{grid-column:span 2}.f.c3{grid-column:span 3}.f.c4{grid-column:span 4}.f.c6{grid-column:span 6}.f.c1{grid-column:span 1}
+label.l{font-size:14px;font-weight:600;color:var(--ink)}
+label.l small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,67,101,.15)}
+.invalid{border-color:var(--err)!important}
+.err{color:var(--err);font-size:13px;min-height:0}
+.euro{position:relative}
+.euro:before{content:"€";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px}
+.euro input{padding-left:30px;text-align:right}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;font-size:15px;background:#fff}
+.choice input{accent-color:var(--teal)}
+.choice label:has(input:checked){border-color:var(--teal);background:var(--teal-l)}
+.drop{border:2px dashed #b7c6d3;border-radius:24px;padding:36px 20px;text-align:center;background:var(--warm);cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--teal);background:var(--teal-l)}
+.drop strong{color:var(--navy)}
+.files{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.file{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px}
+.file button{background:none;border:0;color:var(--err);cursor:pointer;font-size:14px}
+.risk{border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:16px;background:#fff}
+.risk-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.risk-h h4{margin:0;font-size:18px;color:var(--navy)}
+.risk-h p{margin:0;font-size:14px;color:var(--muted)}
+.risk .extra{display:none;margin-top:14px}
+.risk.want .extra{display:grid}
+.ins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ins{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;background:#fff}
+.ins:has(input:checked){border-color:var(--teal);background:var(--teal-l)}
+.ins input{margin-top:4px;accent-color:var(--teal);width:18px;height:18px}
+.ins b{display:block;font-size:15.5px;color:var(--navy)}
+.ins span{font-size:13.5px;color:var(--muted)}
+.wz-foot{display:flex;justify-content:space-between;align-items:center;padding:20px 32px;border-top:1px solid var(--line);background:var(--warm)}
+.summary{border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:20px}
+.summary h5{margin:0;padding:10px 16px;background:#f1f5f8;font-size:14px;color:var(--navy);text-transform:uppercase;letter-spacing:.5px}
+.summary dl{margin:0;padding:8px 16px;display:grid;grid-template-columns:220px 1fr;gap:6px 16px;font-size:15px}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0}
+.consent{display:flex;gap:12px;align-items:flex-start;padding:12px 0;font-size:15px}
+.consent input{margin-top:5px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.done-box{text-align:center;padding:30px 10px}
+.done-box .big{width:72px;height:72px;border-radius:50%;background:var(--teal-l);display:grid;place-items:center;margin:0 auto 18px}
+.ref{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f1f5f8;padding:6px 12px;border-radius:8px;font-size:18px;letter-spacing:1px}
+.demo-banner{background:#fbede6;border:1px solid #f6d49a;color:#7a4a00;padding:10px 16px;border-radius:10px;font-size:14px;margin-bottom:20px}
+details.faq{background:#fff;border:0;border-radius:20px;padding:0 20px;margin-bottom:12px}
+details.faq summary{cursor:pointer;padding:18px 0;font-weight:600;color:var(--navy);list-style:none;display:flex;justify-content:space-between}
+details.faq summary:after{content:"+";font-size:22px;color:var(--teal);line-height:1}
+details.faq[open] summary:after{content:"–"}
+details.faq p{margin:0 0 18px;color:var(--muted)}
+footer{background:var(--navy);color:#cfe0ea;border-radius:40px 40px 0 0;padding:48px 0 30px;font-size:14.5px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer a{color:#fff;text-decoration:none}
+footer h4{color:#fff;margin:0 0 10px}
+footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:18px;font-size:13px;opacity:.85}
+@media(max-width:900px){
+  .hero .wrap,.split{grid-template-columns:1fr}
+  .grid3,.grid4,.ins-grid{grid-template-columns:1fr 1fr}
+  nav.main a:not(.btn){display:none}
+  .hero h1{font-size:36px}
+  .split>*,.hero .wrap>*,.grid3>*,.grid4>*{min-width:0}
+  .summary dl{grid-template-columns:1fr}
+  .hero-visual{clip-path:none;padding:40px 24px}
+  .promo{border-radius:24px;flex-wrap:wrap;gap:6px 16px}
+  .audience a{padding:0 12px}
+  footer .cols{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .wrap{padding:0 16px}
+  .logo{font-size:17px;gap:8px}.logo svg{width:28px;height:28px}
+  nav.main a.btn{margin-left:8px;padding:8px 14px;font-size:14px}
+  .grid3,.grid4,.ins-grid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .f.c1,.f.c2,.f.c3,.f.c4,.f.c6{grid-column:span 1}
+  .wz-body{padding:22px 16px}.wz-foot{padding:16px}
+  .summary dl{grid-template-columns:1fr}
+  section{padding:52px 0}
+  h2{font-size:30px}
+  .btn{font-size:16px}
+}
+pre.code{background:#00324c;color:#e6f0f5;border-radius:20px;padding:22px;font-size:13px;line-height:1.5;overflow-x:auto;margin:0 0 10px}
+.logo img{display:block;height:40px;width:auto}
+@media(max-width:600px){.logo img{height:32px}}
+
+.tbl-wrap{overflow-x:auto;background:#fff;border-radius:24px}
+.tbl{width:100%;border-collapse:collapse;font-size:16px;min-width:720px}
+.tbl th{text-align:left;padding:16px 18px;background:var(--navy);color:#fff;font-weight:600}
+.tbl td{padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+section:not(.alt) .grid2 .card{background:var(--teal-l)}
+.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.ph{padding:22px 20px 22px 30px;position:relative;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%);margin-right:-10px}
+.ph:first-child{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);border-radius:20px 0 0 20px;padding-left:22px}
+.ph.adv{background:var(--navy);color:#fff}.ph.ad{background:var(--teal);color:#fff}
+.ph small{display:block;opacity:.75;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.ph b{display:block;font-size:19px;margin:2px 0 4px}.ph span{font-size:14px;opacity:.9;line-height:1.4;display:block}
+.phase-legend{display:flex;gap:22px;margin-top:14px;font-size:15px;color:var(--muted)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}.dot.adv{background:var(--navy)}.dot.ad{background:var(--teal)}
+.analogy{background:#fff;border-radius:24px;padding:26px}
+.an{display:flex;gap:16px;align-items:center}.an b{display:block;font-size:18px}.an span{color:var(--muted);font-size:15px}
+.an-arrow{color:var(--teal);font-weight:700;margin:12px 0 12px 64px;font-size:15px}
+.src{display:block;color:var(--teal);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.h3s{color:var(--navy);font-size:20px;margin:18px 0 4px}
+.hero{overflow:hidden}
+.src-list{padding-left:20px}.src-list li{margin-bottom:8px}
+@media(max-width:900px){.split>*,.hero .wrap>*{min-width:0}.tbl-wrap{max-width:100%}.phases{grid-template-columns:1fr;gap:8px}.ph,.ph:first-child{clip-path:none;border-radius:16px;margin:0;padding:16px 20px}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="audience"><div class="wrap"><a href="index.html">Particulier</a><a href="adviseurs.html">Adviseur</a></div></div>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="Adviseurdirect.nl"><img src="assets/logo-blauw.svg" alt="Adviseurdirect.nl" height="40"></a>
+    <nav class="main">
+      <a href="#waarom">Waarom</a>
+      <a href="#rollen">Rolverdeling</a>
+      <a href="#afm">Toezichtkader</a>
+      <a href="#klant">Voor de klant</a>
+      <a href="index.html#upload" class="btn plain">Advies uploaden</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:48px">
+  <div class="wrap">
+    <div>
+      <h1>Het kader:<br><em>advies en uitvoering, helder verdeeld.</em></h1>
+      <p class="lead">Adviseurdirect.nl werkt anders dan tot nu toe gebruikelijk in de markt. Op deze pagina leggen wij uit waarop onze werkwijze is gebaseerd, wie waarvoor verantwoordelijk is en hoe dit aansluit op de wet- en regelgeving en de leidraden van de AFM.</p>
+    </div>
+    <div class="hero-visual" aria-hidden="true"><div class="hero-card">
+      <h3>Rolverdeling in één oogopslag</h3>
+      <div class="risk-row"><span>Inventariseren</span><span class="pill">Adviseur</span></div>
+      <div class="risk-row"><span>Analyseren</span><span class="pill">Adviseur</span></div>
+      <div class="risk-row"><span>Advies over de risico's</span><span class="pill">Adviseur</span></div>
+      <div class="risk-row"><span>Product selecteren</span><span class="pill warn">Adviseurdirect</span></div>
+      <div class="risk-row"><span>Afsluiten</span><span class="pill warn">Adviseurdirect</span></div>
+      <div class="risk-row"><span>Nazorg</span><span class="pill warn">Adviseurdirect</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="waarom" class="alt">
+  <div class="wrap split">
+    <div>
+      <h2>Waarom Adviseurdirect.nl?</h2>
+      <p>Bij een hypotheekadvies is het in kaart brengen van het risico op inkomensdaling door arbeidsongeschiktheid, werkloosheid en overlijden een <b>wettelijk verplicht onderdeel</b> van het advies (art. 4:23 en 4:34 Wft). De AFM beschrijft in de <i>Leidraad Hypotheekadvisering</i> wat zij daarbij verwacht: de adviseur gaat na welk risico de klant wíl en kán lopen, rekent scenario's door en adviseert waar nodig een passende oplossing.</p>
+      <p>Sinds 1 januari 2013 geldt echter een <b>provisieverbod</b> voor onder meer de arbeidsongeschiktheidsverzekering, de overlijdensrisicoverzekering en de uitvaartverzekering (art. 86c BGfo). Voor gewone schadeverzekeringen mag nog wel provisie worden betaald, binnen strikte regels (art. 86d BGfo).</p>
+    </div>
+    <div>
+      <div class="callout amber" style="margin-top:8px">
+        <h3 style="margin:0 0 8px;color:var(--navy)">De paradox</h3>
+        <p style="margin:0">Adviseurs zijn verplicht om over inkomensrisico's en risicoverzekeringen te adviseren, maar ontvangen voor het daadwerkelijk regelen van de geadviseerde oplossing een beperkte of geen vergoeding. Onderzoek van aanbieders en toezichthouder laat zien dat deze risico's sindsdien minder vaak daadwerkelijk worden afgedekt.</p>
+      </div>
+      <ul class="check" style="margin-top:20px">
+        <li>Het advies over de risico's blijft waar het hoort: bij de adviseur</li>
+        <li>Het regelen van de oplossing ligt bij Adviseurdirect.nl</li>
+        <li>Zo wordt goed advies ook echt uitgevoerd</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="rollen">
+  <div class="wrap">
+    <h2>De rolverdeling</h2>
+    <p class="sub">Het adviestraject kent vijf fasen. De adviseur en Adviseurdirect.nl hebben elk een eigen, afgebakende rol, en de klant weet steeds wie waarvoor verantwoordelijk is.</p>
+    <div class="phases">
+      <div class="ph adv"><small>Fase 1</small><b>Inventariseren</b><span>Financiële positie, voorzieningen, doelen en risicobereidheid</span></div>
+      <div class="ph adv"><small>Fase 2</small><b>Adviseren</b><span>Scenario's doorrekenen en adviseren welk risico in welke mate wordt afgedekt</span></div>
+      <div class="ph ad"><small>Fase 3</small><b>Selecteren</b><span>Vertalen van het risicoadvies naar een passend product</span></div>
+      <div class="ph ad"><small>Fase 4</small><b>Transactie</b><span>Aanvraag, acceptatie en polis</span></div>
+      <div class="ph ad"><small>Fase 5</small><b>Nazorg</b><span>Beheer, wijzigingen en jaarlijkse check</span></div>
+    </div>
+    <div class="phase-legend"><span><i class="dot adv"></i>De adviseur</span><span><i class="dot ad"></i>Adviseurdirect.nl</span></div>
+
+    <div class="grid2" style="margin-top:34px">
+      <div class="card">
+        <h3>De adviseur</h3>
+        <p>Brengt het risico op inkomensverlies in kaart, gaat na of de klant over voldoende middelen beschikt om het risico zelf te dragen, zorgt dat de klant zich bewust is van de risico's en adviseert welke risico's en welke bedragen moeten worden afgedekt. Dit advies legt hij vast in het adviesrapport, bij een rapport uit Blinqx in het Adviseurdirect-adviesformulier.</p>
+      </div>
+      <div class="card">
+        <h3>Adviseurdirect.nl</h3>
+        <p>Neemt het adviesrapport als vertrekpunt en vertaalt het risicoadvies naar een concrete productoplossing uit een palet van betalingsbeschermers (arbeidsongeschiktheid, werkloosheid) en overlijdensrisicoverzekeringen. Wij sluiten het product af en verzorgen het beheer en de nazorg, rechtstreeks met de klant en voor eigen rekening en risico.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap split">
+    <div>
+      <h2>Vergelijk het met de huisarts en de apotheek</h2>
+      <p>Als u ziek bent, gaat u naar de huisarts. Die onderzoekt u en schrijft een medicijn voor. Het medicijn zelf haalt u bij de apotheek. De apotheek baseert zich op het recept en controleert of het past: het juiste middel en de juiste dosering.</p>
+      <p>Zo werkt het hier ook. Uw adviseur stelt de "diagnose" en schrijft in het adviesrapport voor welke risico's afgedekt moeten worden. Adviseurdirect.nl levert de oplossing die bij dat recept past, met de nodige controles op passendheid.</p>
+    </div>
+    <div class="analogy">
+      <div class="an"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><div><b>Huisarts = uw adviseur</b><span>Onderzoek en voorschrift: het adviesrapport</span></div></div>
+      <div class="an-arrow">↓ recept = adviesrapport</div>
+      <div class="an"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg></div><div><b>Apotheek = Adviseurdirect.nl</b><span>Levert de passende oplossing, controleert en zorgt voor nazorg</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="afm">
+  <div class="wrap">
+    <h2>Aansluiting op het toezichtkader</h2>
+    <p class="sub">Onze werkwijze sluit aan op wat de AFM in haar publicaties van adviseurs en dienstverleners verwacht.</p>
+    <div class="grid3">
+      <div class="card"><small class="src">Leidraad Hypotheekadvisering (2026), hfst. 9</small><h3>Life events en doorverwijzen</h3><p>De adviseur stelt vast dat de klant zich bewust is van de risico's van overlijden, arbeidsongeschiktheid en werkloosheid, en adviseert waar nodig passende oplossingen. Is afgesproken dat de adviseur níet over verzekeringen adviseert, dan wijst hij de klant op de consequenties en <b>verwijst hij actief door</b>. Adviseurdirect.nl is die doorverwijzing.</p></div>
+      <div class="card"><small class="src">Leidraad Hypotheekadvisering (2026)</small><h3>Afwijken en nabellen</h3><p>Wijkt de klant af van het advies, dan wordt dat met de motivatie vastgelegd. Een goede praktijk is de klant na enige tijd na te bellen. Wij leggen afwijkingen vast, melden ze terug aan de adviseur en nemen na verloop van tijd opnieuw contact op met de klant.</p></div>
+      <div class="card"><small class="src">AFM, Dienstverlening op maat</small><h3>Dienstverlening op maat</h3><p>Een hypotheekadvies hoeft niet altijd integraal te zijn: er kan worden afgesproken dat de adviseur niet adviseert over het product of de aanbieder. Voorwaarde is dat de klant altijd weet welke dienstverlening hij wel en niet krijgt.</p></div>
+      <div class="card"><small class="src">AFM, Dienstverlening op maat</small><h3>Alleen relevante gegevens</h3><p>Wij vragen de klant niet opnieuw naar wat de adviseur al heeft vastgesteld. Het adviesrapport en het Adviseurdirect-adviesformulier vormen de basis, en de klant levert alleen aan wat aanvullend nodig is.</p></div>
+      <div class="card"><small class="src">Art. 86c en 86d BGfo</small><h3>Provisieregels</h3><p>Voor arbeidsongeschiktheids-, overlijdensrisico- en uitvaartverzekeringen geldt een provisieverbod. Voor schadeverzekeringen zijn alleen afsluit- en doorloopprovisie toegestaan, in redelijke verhouding tot het werk. Relatiegeschenken zijn beperkt tot € 100 per jaar en bonusprovisies zijn niet toegestaan.</p></div>
+      <div class="card"><small class="src">AVG</small><h3>Toestemming van de klant</h3><p>Gegevens worden alleen met toestemming van de klant aan ons doorgegeven, via een upload door de klant zelf of via de adviseur op verzoek van de klant. Verwerkers van de gegevens leven de AVG na.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="klant" class="alt">
+  <div class="wrap">
+    <h2>Duidelijkheid voor de klant</h2>
+    <p class="sub">Volgens de AFM moet voor de klant altijd helder zijn wat hij van wie mag verwachten, wie hij waarvoor betaalt en waar hij terecht kan als er iets misgaat.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Vraag</th><th>De adviseur</th><th>Adviseurdirect.nl</th></tr></thead>
+      <tbody>
+        <tr><td><b>Wat mag ik verwachten?</b></td><td>Advies over welke risico's u loopt en welke u afdekt, inclusief de hoogte van de dekking</td><td>Een productoplossing die aansluit op dat advies, het afsluiten ervan en de nazorg</td></tr>
+        <tr><td><b>Wie is verantwoordelijk?</b></td><td>Voor de inventarisatie, de analyse en het advies over de risico's</td><td>Voor de productkeuze, de aanvraag en het beheer van de via ons afgesloten verzekeringen</td></tr>
+        <tr><td><b>Wat betaal ik?</b></td><td>Volgens de afspraken in de opdracht met uw adviseur</td><td>De premie, en de eventuele kosten vooraf in het voorstel vermeld. U betaalt niet dubbel voor dezelfde dienst. <i>Kostenopbouw: op aanvraag</i></td></tr>
+        <tr><td><b>Waar kan ik terecht?</b></td><td>Bij uw adviseur, en daarna bij het Kifid</td><td>Bij ons via de klachtenregeling, en daarna bij het Kifid</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="doelgroep">
+  <div class="wrap split">
+    <div>
+      <h2>Voor wie?</h2>
+      <h3 class="h3s">Consumenten</h3>
+      <p>Onze dienstverlening richt zich in de eerste plaats op consumenten die een regelmatige betalingsverplichting aangaan of hebben. Een hypotheek ligt het meest voor de hand, maar ook oplossingen voor bijvoorbeeld nabestaanden liggen in het verlengde.</p>
+      <h3 class="h3s">Financieel adviseurs</h3>
+      <p>Hypotheekadviseurs (zelfstandig of bij een bank) en pensioenadviseurs brengen klanten met deze behoefte bij ons aan. Voor hen is de toegevoegde waarde helder: hun advies wordt uitgevoerd.</p>
+    </div>
+    <div>
+      <div class="callout">
+        <h3 style="margin:0 0 8px;color:var(--navy)">Zonder adviesrapport?</h3>
+        <p style="margin:0">Ons uitgangspunt is altijd het advies van een adviseur. Kan een klant geen adviesrapport overleggen, dan beoordelen wij eerst of de klant voldoende kennis en ervaring heeft. Waar nodig verwijzen wij naar een adviseur.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="bronnen">
+  <div class="wrap" style="max-width:860px">
+    <h2>Bronnen</h2>
+    <ul class="src-list">
+      <li>Wet op het financieel toezicht, art. 4:23 (adviesnorm) en art. 4:34 (verantwoorde kredietverlening)</li>
+      <li>Besluit Gedragstoezicht financiële ondernemingen (BGfo), art. 86c (provisieverbod) en art. 86d (provisie schadeverzekeringen)</li>
+      <li>AFM, <i>Leidraad Hypotheekadvisering</i>, april 2026 (vervangt de afleveringen uit 2011)</li>
+      <li>AFM, <i>Leidraad Hypotheekadvisering, Aflevering 2: Advies over verantwoorde woonlasten</i> (2011)</li>
+      <li>AFM, <i>Financiële dienstverlening op maat: drie principes</i></li>
+    </ul>
+    <p style="font-size:14px;color:var(--muted)">Deze pagina geeft de uitgangspunten van onze werkwijze weer. Aan deze pagina kunnen geen rechten worden ontleend. De concrete afspraken met de klant staan in het dienstverleningsdocument en het voorstel.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Adviseurdirect.nl</h4><p>Uitvoering van financieel advies. Wij sluiten aan op het advies van de adviseur en regelen de verzekeringen die de klant kiest.</p></div>
+      <div><h4>Navigatie</h4><a href="index.html">Voor consumenten</a><br><a href="index.html#upload">Advies uploaden</a><br><a href="#blinqx">Blinqx-koppeling</a></div>
+      <div><h4>Juridisch</h4><a href="kader.html">Kader</a><br><a href="index.html#privacy">Privacyverklaring</a><br><a href="index.html#privacy">Dienstverleningsdocument</a></div>
+    </div>
+    <div class="legal">Adviseurdirect.nl — AFM-vergunningnummer: <i>[in te vullen]</i> · KvK: <i>[in te vullen]</i> · Kifid-aansluitnummer: <i>[in te vullen]</i></div>
+  </div>
+</footer>
+</body>
+</html>
